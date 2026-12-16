@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 const english = JSON.parse(
   readFileSync(new URL("../src/locales/en.json", import.meta.url), "utf8"),
@@ -39,15 +39,6 @@ test("toutes les fiches sont complètes en français et en anglais", () => {
   }
 });
 test("la traduction anglaise couvre les textes de l’interface et des données dynamiques", () => {
-  const file = new URL("../src/main.tsx", import.meta.url);
-  const src = readFileSync(file, "utf8");
-  const ast = ts.createSourceFile(
-    "main.tsx",
-    src,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX,
-  );
   const required = new Set();
   const identical = new Set(["+221…", "14.7167° N   17.4677° W", "Cloud"]);
   function visit(node) {
@@ -68,7 +59,11 @@ test("la traduction anglaise couvre les textes de l’interface et des données 
       required.add(node.initializer.text);
     ts.forEachChild(node, visit);
   }
-  visit(ast);
+  for (const name of ["main.tsx", "HeroSectors.tsx", "SolutionsCatalog.tsx"]) {
+    const src = readFileSync(new URL(`../src/${name}`, import.meta.url), "utf8");
+    var ast = ts.createSourceFile(name, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    visit(ast);
+  }
   for (const key of required)
     assert.ok(
       english[key] || identical.has(key),
@@ -89,8 +84,10 @@ test("chaque domaine est complet : textes, fiches, icône, couleurs et orientati
   for (const domain of domains) {
     for (const lang of ["fr", "en"]) {
       const copy = domain[lang];
-      for (const field of ["name", "text", "action"])
+      for (const field of ["name", "text", "action", "headline"])
         assert.ok(copy[field].length > 3, `${domain.id} ${lang} ${field}`);
+      if (domain.image)
+        assert.ok(copy.imageAlt.length > 3, `${domain.id} ${lang} imageAlt`);
       assert.ok(copy.items.length >= 3, `${domain.id} ${lang} items`);
     }
     assert.ok(
@@ -99,7 +96,36 @@ test("chaque domaine est complet : textes, fiches, icône, couleurs et orientati
     );
     assert.match(icons, new RegExp(`\\b${domain.id}: \\w+`), `icône ${domain.id}`);
     assert.match(theme, new RegExp(`\\.domain-${domain.id} \\{`), `couleurs ${domain.id}`);
+    if (domain.image)
+      assert.ok(
+        existsSync(new URL(`../public${domain.image}`, import.meta.url)),
+        `photo absente : ${domain.image}`,
+      );
   }
+});
+test("chaque page et chaque domaine a sa page pré-rendue servie par Vercel", () => {
+  const vercel = JSON.parse(
+    readFileSync(new URL("../vercel.json", import.meta.url), "utf8"),
+  );
+  const destinations = new Set(vercel.rewrites.map((rule) => rule.destination));
+  for (const lang of ["fr", "en"]) {
+    for (const file of ["solutions", "ressources", "societe"])
+      assert.ok(destinations.has(`/_pages/${lang}/${file}.html`), `${lang} ${file}`);
+    for (const id of domainIds)
+      assert.ok(
+        destinations.has(`/_pages/${lang}/solutions-${id}.html`),
+        `${lang} ${id}`,
+      );
+  }
+  assert.ok(destinations.has("/_pages/en/home.html"));
+  // Les règles d’un domaine précis passent avant la page Solutions générale.
+  const firstGeneral = vercel.rewrites.findIndex(
+    (rule) => rule.source === "/solutions" && !rule.has?.some((h) => h.key === "categorie"),
+  );
+  const lastDomain = vercel.rewrites.findLastIndex((rule) =>
+    rule.has?.some((h) => h.key === "categorie"),
+  );
+  assert.ok(lastDomain < firstGeneral);
 });
 test("chaque fiche a son icône et l’orientation ne cite que des fiches existantes", () => {
   const icons = readFileSync(

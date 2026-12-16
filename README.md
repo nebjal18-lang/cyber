@@ -39,11 +39,15 @@ Le propriétaire a communiqué `contact@alyad-development.com` : cette adresse e
 4. Pour activer les demandes e-mail, vérifiez `alyad-development.com` dans Resend et ajoutez **dans les variables serveur Vercel** la clé `RESEND_API_KEY`. Le serveur utilise par défaut `ALYAD-DEVELOPPEMENT <contact@alyad-development.com>` comme expéditeur et `contact@alyad-development.com` comme destinataire. Les variables facultatives `MAIL_FROM` et `CONTACT_EMAIL` permettent de remplacer ces valeurs. N’utilisez jamais un préfixe `VITE_` pour la clé. Redéployez après modification. Voir [Configuration Resend](docs/CONTACT-RESEND.md).
 5. Activez une règle de limitation de débit pour `/api/contact` dans Vercel Firewall, selon les capacités du compte. Pour un trafic exposé, ajoutez au besoin un challenge anti-robot avant ouverture commerciale.
 6. Effectuez une vraie demande et contrôlez la réception, le Reply-To, le rendu mobile et les liens. Les tests locaux du fournisseur sont simulés et ne prouvent pas la délivrabilité.
-7. Rattachez votre domaine dans Vercel puis configurez les DNS indiqués par Vercel. Ajoutez ensuite URL canonique, image de partage et sitemap avec votre domaine réel.
+7. Rattachez votre domaine dans Vercel puis configurez les DNS indiqués par Vercel. L’adresse du site (`website` dans `src/company.json`) sert aux URL canoniques, à l’image de partage et à `sitemap.xml`.
 
 Alternative CLI, après votre propre authentification : `npx vercel`, puis `npx vercel --prod`. Ne partagez aucun jeton dans le chat ou dans Git.
 
 Le formulaire retourne une indisponibilité tant que l’envoi n’est pas configuré. Il ne prétend jamais avoir transmis une demande en cas d’échec. Les champs ne sont pas enregistrés dans une base locale ni dans le stockage du navigateur.
+
+## Référencement et pré-rendu
+
+`npm run build` compile le site puis exécute `scripts/prerender.mjs` : chaque page (accueil, solutions, chaque domaine, ressources, société, en français et en anglais) est générée en HTML complet dans `dist/_pages/`, avec son titre, sa description, son URL canonique, ses liens `hreflang`, ses balises Open Graph et ses données structurées (`src/seo.ts`). Le script produit aussi `sitemap.xml` et `robots.txt`. Les réécritures de `vercel.json` servent chaque fichier à son adresse habituelle ; le navigateur reprend ensuite la page (hydratation). Un nouveau domaine ajouté dans `domains.json` doit recevoir ses deux réécritures dans `vercel.json` : un test unitaire le vérifie. Constats et suites : [AUDIT-SEO.md](docs/AUDIT-SEO.md).
 
 ## Documents
 
@@ -51,6 +55,7 @@ Le formulaire retourne une indisponibilité tant que l’envoi n’est pas confi
 - [Analyse des solutions](docs/ANALYSE-SOLUTIONS.md)
 - [Références techniques](docs/REFERENCES-TECHNIQUES.md)
 - [Résultats de validation](docs/VALIDATION.md)
+- [Audit du référencement](docs/AUDIT-SEO.md)
 
 Avant publication commerciale : validation produit et commerciale, confidentialité, configuration e-mail et protection anti-abus. Le déploiement manuel reste à votre charge, conformément à votre demande.
 

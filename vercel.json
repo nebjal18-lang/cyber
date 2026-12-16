@@ -39,15 +39,194 @@
   "rewrites": [
     {
       "source": "/solutions",
-      "destination": "/index.html"
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "cyber"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/solutions-cyber.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "cyber"
+        }
+      ],
+      "destination": "/_pages/fr/solutions-cyber.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "datacenter"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/solutions-datacenter.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "datacenter"
+        }
+      ],
+      "destination": "/_pages/fr/solutions-datacenter.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "telecom"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/solutions-telecom.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "telecom"
+        }
+      ],
+      "destination": "/_pages/fr/solutions-telecom.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "water"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/solutions-water.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "water"
+        }
+      ],
+      "destination": "/_pages/fr/solutions-water.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "health"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/solutions-health.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "categorie",
+          "value": "health"
+        }
+      ],
+      "destination": "/_pages/fr/solutions-health.html"
+    },
+    {
+      "source": "/solutions",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/solutions.html"
+    },
+    {
+      "source": "/solutions",
+      "destination": "/_pages/fr/solutions.html"
     },
     {
       "source": "/ressources",
-      "destination": "/index.html"
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/ressources.html"
+    },
+    {
+      "source": "/ressources",
+      "destination": "/_pages/fr/ressources.html"
     },
     {
       "source": "/societe",
-      "destination": "/index.html"
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/societe.html"
+    },
+    {
+      "source": "/societe",
+      "destination": "/_pages/fr/societe.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_pages/en/home.html"
     }
   ]
 }

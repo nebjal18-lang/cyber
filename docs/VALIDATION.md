@@ -69,3 +69,11 @@ Ajout des domaines « Eau et assainissement » (6 fiches) et « Santé » (5 fic
 Vérifications : build TypeScript/Vite réussi, 16 tests Node réussis, 36 scénarios navigateur réussis (desktop et mobile), dont l’accessibilité axe des pages eau et santé et un contrôle des formulations des partenaires (aucun logo, aucun « notre SOC », aucun chiffre de performance d’un partenaire). Contrôle visuel du bandeau des domaines à 1440, 1000 et 390 px.
 
 Restent à valider par le propriétaire : contenu des 11 nouvelles fiches, preuves et formulations des partenariats, accord éventuel sur les logos, position réglementaire pour la santé, images définitives des domaines eau et santé (dégradés de couleur en attendant). Aucun déploiement n’a été effectué.
+
+## Accueil par secteurs, page Solutions et référencement — 16 décembre 2026
+
+Accueil : diaporama des 5 secteurs (photo, titre, texte, points clés, lien vers les solutions du domaine), avec boutons précédent / suivant, choix direct, pause, arrêt au survol et au focus, sans défilement automatique si l’utilisateur demande moins d’animations. Page Solutions : tuiles illustrées par domaine avec le nombre de fiches, présentation du domaine choisi, recherche dans les fiches, état « aucun résultat », appel à l’orientation, 6 secteurs clients. Référencement : voir [AUDIT-SEO.md](AUDIT-SEO.md).
+
+Vérifications : build TypeScript/Vite et pré-rendu réussis (18 pages, `sitemap.xml`, `robots.txt`), 17 tests Node réussis, 42 scénarios navigateur réussis (desktop et mobile), dont le diaporama, la recherche avec axe et les balises de référencement. Hydratation des 18 pages pré-rendues contrôlée sur le build de production servi localement, sans erreur ni avertissement. Les réécritures de `vercel.json` (conditions sur `categorie` et `lang`) n’ont pas pu être testées hors de Vercel : à vérifier sur l’aperçu Vercel avant la mise en production.
+
+Les photos des secteurs cybersécurité, data centers et télécommunications sont découpées dans les visuels existants. Eau et santé gardent un dégradé de couleur en attendant des photos validées. Aucun déploiement n’a été effectué.

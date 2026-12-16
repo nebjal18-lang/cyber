@@ -1,6 +1,7 @@
 [
   {
     "id": "cyber",
+    "image": "/images/sector-cyber.webp",
     "fr": {
       "name": "Cybersécurité",
       "text": "Comprendre les expositions, renforcer les protections et organiser vos priorités de réduction du risque.",
@@ -9,7 +10,9 @@
         "Cloud, identités & applications",
         "Sécurité industrielle & supervision"
       ],
-      "action": "Explorer la cybersécurité"
+      "action": "Explorer la cybersécurité",
+      "headline": "Voir vos risques avant qu’ils ne deviennent des incidents.",
+      "imageAlt": "Équipements réseau et câbles connectés dans une baie informatique"
     },
     "en": {
       "name": "Cybersecurity",
@@ -19,11 +22,14 @@
         "Cloud, identity & applications",
         "Industrial security & monitoring"
       ],
-      "action": "Explore cybersecurity"
+      "action": "Explore cybersecurity",
+      "headline": "See your risks before they become incidents.",
+      "imageAlt": "Network equipment and cables connected in a server rack"
     }
   },
   {
     "id": "datacenter",
+    "image": "/images/sector-datacenter.webp",
     "fr": {
       "name": "Data centers",
       "text": "Concevoir les fondations qui soutiennent vos données, vos applications et la continuité de votre activité.",
@@ -32,7 +38,9 @@
         "Stockage, sauvegarde & reprise",
         "Énergie, refroidissement & supervision"
       ],
-      "action": "Explorer les data centers"
+      "action": "Explorer les data centers",
+      "headline": "Des fondations solides pour vos données et vos applications.",
+      "imageAlt": "Rangée de baies de serveurs dans un data center"
     },
     "en": {
       "name": "Data centers",
@@ -42,11 +50,14 @@
         "Storage, backup & recovery",
         "Power, cooling & monitoring"
       ],
-      "action": "Explore data centers"
+      "action": "Explore data centers",
+      "headline": "Solid foundations for your data and applications.",
+      "imageAlt": "Row of server racks in a data center"
     }
   },
   {
     "id": "telecom",
+    "image": "/images/sector-telecom.webp",
     "fr": {
       "name": "Télécommunications",
       "text": "Relier les personnes, les sites et les services avec des réseaux pensés pour vos usages.",
@@ -55,7 +66,9 @@
         "Interconnexion & SD-WAN",
         "Voix, Internet & liaisons radio"
       ],
-      "action": "Explorer les télécommunications"
+      "action": "Explorer les télécommunications",
+      "headline": "Relier vos équipes, vos sites et vos clients.",
+      "imageAlt": "Antennes de télécommunications sur un toit face à une ville côtière"
     },
     "en": {
       "name": "Telecommunications",
@@ -65,11 +78,14 @@
         "Site connectivity & SD-WAN",
         "Voice, Internet & radio links"
       ],
-      "action": "Explore telecommunications"
+      "action": "Explore telecommunications",
+      "headline": "Connect your teams, sites and customers.",
+      "imageAlt": "Telecommunication antennas on a rooftop overlooking a coastal city"
     }
   },
   {
     "id": "water",
+    "image": null,
     "fr": {
       "name": "Eau et assainissement",
       "text": "Sécuriser l’accès à l’eau, réduire les pertes et valoriser chaque mètre cube, des villages aux réseaux urbains.",
@@ -78,7 +94,9 @@
         "Pertes d’eau & comptage intelligent",
         "Assainissement & irrigation économe"
       ],
-      "action": "Explorer les solutions eau"
+      "action": "Explorer les solutions eau",
+      "headline": "Une eau disponible, potable et mieux gérée.",
+      "imageAlt": ""
     },
     "en": {
       "name": "Water & sanitation",
@@ -88,11 +106,14 @@
         "Water losses & smart metering",
         "Sanitation & efficient irrigation"
       ],
-      "action": "Explore water solutions"
+      "action": "Explore water solutions",
+      "headline": "Water that is available, safe and better managed.",
+      "imageAlt": ""
     }
   },
   {
     "id": "health",
+    "image": null,
     "fr": {
       "name": "Santé",
       "text": "Équiper, connecter et maintenir les établissements de santé avec des solutions adaptées à leurs contraintes.",
@@ -101,7 +122,9 @@
         "Maintenance biomédicale",
         "Télé-radiologie, oxygène & énergie"
       ],
-      "action": "Explorer les solutions santé"
+      "action": "Explorer les solutions santé",
+      "headline": "Des établissements de santé équipés et fiables.",
+      "imageAlt": ""
     },
     "en": {
       "name": "Healthcare",
@@ -111,7 +134,9 @@
         "Biomedical maintenance",
         "Teleradiology, oxygen & power"
       ],
-      "action": "Explore healthcare solutions"
+      "action": "Explore healthcare solutions",
+      "headline": "Healthcare facilities that are equipped and reliable.",
+      "imageAlt": ""
     }
   }
 ]

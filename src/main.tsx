@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -19,6 +19,8 @@ import {
   Mail,
   ChevronDown,
   Phone,
+  Sprout,
+  Stethoscope,
 } from "lucide-react";
 import { company } from "./config";
 import { getProducts } from "./catalog";
@@ -40,7 +42,12 @@ import "./style.css";
 import "./theme.css";
 import "./experience.css";
 import { useOrganizedMotion } from "./useOrganizedMotion";
-import { readPage, localLink, normalizeLegacyRoute } from "./routing";
+import {
+  currentUrl,
+  readPage,
+  localLink,
+  normalizeLegacyRoute,
+} from "./routing";
 import { ProjectPlanner, type ProjectBrief } from "./ProjectPlanner";
 import {
   PageIntro,
@@ -50,10 +57,12 @@ import {
 } from "./HomeSections";
 import { solutionIcon } from "./solutionIcons";
 import { getDomains, isDomainId } from "./domains";
+import { HeroSectors } from "./HeroSectors";
+import { SolutionsCatalog } from "./SolutionsCatalog";
 import { PartnerMentions, PartnersSection } from "./partners";
 
 function validCategory() {
-  const id = new URLSearchParams(location.search).get("categorie");
+  const id = currentUrl().searchParams.get("categorie");
   return isDomainId(id) ? id : "toutes";
 }
 function App() {
@@ -65,12 +74,8 @@ function App() {
     localLink(path, language, {}, anchor);
   const products = getProducts(language);
   const domains = getDomains(language);
-  const filters = [
-    { id: "toutes", name: t("Toutes les solutions") },
-    ...domains,
-  ];
   const [guide, setGuide] = useState(
-    new URLSearchParams(location.search).get("fiche") || "",
+    () => currentUrl().searchParams.get("fiche") || "",
   );
   function chooseGuide(id: string) {
     setGuide(id);
@@ -87,9 +92,6 @@ function App() {
     setLanguage(next);
   }
   useEffect(() => {
-    updateMetadata(language, page);
-  }, [language, page]);
-  useEffect(() => {
     const sync = () => {
       setLanguage(readLanguage());
       setFilter(validCategory());
@@ -101,9 +103,9 @@ function App() {
 
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState(validCategory());
-  const [catalogueOpen, setCatalogueOpen] = useState(
-    () => readPage() === "solutions",
-  );
+  useEffect(() => {
+    updateMetadata(language, page, filter);
+  }, [language, page, filter]);
   const [message, setMessage] = useState("");
   const [projectBrief, setProjectBrief] = useState("");
   const [chosen, setChosen] = useState("general");
@@ -123,7 +125,6 @@ function App() {
     requestAnimationFrame(() => legalTrigger.current?.focus());
   }
   function selectFilter(id: string) {
-    setCatalogueOpen(true);
     setFilter(id);
     const u = new URL(location.href);
     id === "toutes"
@@ -294,62 +295,7 @@ function App() {
         {page !== "home" && <PageIntro language={language} page={page} />}
         {page === "home" && (
           <>
-            <section className="hero">
-              <img
-                className="hero-media"
-                src="/images/infrastructure-hero.webp"
-                alt=""
-                aria-hidden="true"
-                width="1672"
-                height="941"
-                fetchPriority="high"
-              />
-              <div className="hero-copy">
-                <span className="location-tag">
-                  {t("Cybersécurité. Infrastructures. Eau. Santé.")}
-                </span>
-                <h1>
-                  <span>{t("L’infrastructure")}</span>{" "}
-                  <span>{t("de vos ambitions.")}</span>
-                </h1>
-                <p>
-                  {t(
-                    "Nous accompagnons vos projets numériques, de la définition des besoins à la préparation des infrastructures. Un interlocuteur à Dakar pour sécuriser, connecter et faire évoluer votre activité.",
-                  )}
-                </p>
-                <div className="hero-actions">
-                  <a className="button" href="#projet">
-                    {t("Définir mon projet")}
-                    <ArrowUpRight size={19} />
-                  </a>
-                  <a className="text-link" href="#expertises">
-                    {t("Découvrir nos domaines")}
-                    <ArrowRight size={18} />
-                  </a>
-                </div>
-                <div className="hero-proof">
-                  <MapPin size={16} />
-                  <span>
-                    <span>{t("Dakar, Sénégal")}</span>
-                    <span className="hero-proof-separator" aria-hidden="true" />
-                    <span>
-                      {t("Une vision locale. Un horizon international.")}
-                    </span>
-                  </span>
-                </div>
-              </div>
-              <span className="visual-caption">
-                {t("Illustration d’architecture")}
-              </span>
-              <a
-                className="hero-scroll"
-                href="#expertises"
-                aria-label={t("Découvrir nos domaines")}
-              >
-                <span />
-                {t("Explorer")}
-              </a>
-            </section>
+            <HeroSectors language={language} />
             <div
               className="solution-ribbon service-ribbon"
               aria-label={t("Nos domaines")}
@@ -380,121 +326,14 @@ function App() {
         )}
         {page === "solutions" && (
           <>
-            <section id="solutions" className="section solutions">
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow">{t("Les solutions")}</span>
-                  <h2>
-                    {t("Pour chaque ambition,")}
-                    <br />
-                    {t("une réponse adaptée.")}
-                  </h2>
-                </div>
-                <p>
-                  {t(
-                    "Explorez nos solutions par domaine. Chaque projet associe vos usages, vos contraintes et des critères de performance concrets.",
-                  )}
-                </p>
-              </div>
-              <details
-                className="catalogue-panel"
-                open={catalogueOpen}
-                onToggle={(e) => setCatalogueOpen(e.currentTarget.open)}
-              >
-                <summary>
-                  <span>
-                    {t("Explorer les {count} solutions").replace(
-                      "{count}",
-                      String(products.length),
-                    )}
-                    <small>
-                      {t(
-                        "Des offres détaillées, organisées selon vos besoins.",
-                      )}
-                    </small>
-                  </span>
-                  <Plus size={25} aria-hidden="true" />
-                </summary>
-                <div
-                  className="filters"
-                  role="group"
-                  aria-label={t("Filtrer les solutions")}
-                >
-                  {filters.map((f) => (
-                    <button
-                      key={f.id}
-                      className={`domain-${f.id}`}
-                      aria-pressed={filter === f.id}
-                      onClick={() => selectFilter(f.id)}
-                    >
-                      {f.name}
-                    </button>
-                  ))}
-                </div>
-                <div className="products">
-                  {products
-                    .filter((p) => filter === "toutes" || p.category === filter)
-                    .map((p) => {
-                      const Icon = solutionIcon(p.id);
-                      return (
-                        <article
-                          className={`product domain-${p.category}`}
-                          key={p.id}
-                        >
-                          <div className="product-top">
-                            <span className="product-icon">
-                              <Icon size={25} />
-                            </span>
-                            <span className="product-badge">
-                              {domains.find((d) => d.id === p.category)?.name}
-                            </span>
-                          </div>
-                          <span className="product-label">{p.label}</span>
-                          <h3>{p.name}</h3>
-                          <p>{p.text}</p>
-                          <div className="tags">
-                            {p.tags.map((t) => (
-                              <span key={t}>{t}</span>
-                            ))}
-                          </div>
-                          <PartnerMentions
-                            ids={p.partners}
-                            language={language}
-                          />
-                          <a
-                            className="detail-link"
-                            href="#guide"
-                            onClick={() => chooseGuide(p.id)}
-                          >
-                            {t("Découvrir en détail")}
-                            <ArrowRight size={15} />
-                          </a>
-                          <details>
-                            <summary>
-                              {t("Est-ce adapté à mon entreprise ?")}
-                              <Plus size={15} />
-                            </summary>
-                            <p>{p.best}</p>
-                          </details>
-                          <a
-                            className="product-link"
-                            href="#contact"
-                            onClick={() => requestProduct(p.id)}
-                          >
-                            {t("Étudier cette solution")}
-                            <ArrowUpRight size={18} />
-                          </a>
-                        </article>
-                      );
-                    })}
-                </div>
-              </details>
-              <p className="catalogue-note">
-                {t(
-                  "Le périmètre, les équipements, les prestations et les engagements de service sont définis sur devis, après étude de votre environnement.",
-                )}
-              </p>
-            </section>
+            <SolutionsCatalog
+              language={language}
+              products={products}
+              filter={filter}
+              onFilter={selectFilter}
+              onGuide={chooseGuide}
+              onRequest={requestProduct}
+            />
             <SolutionGuide
               language={language}
               products={products}
@@ -554,12 +393,12 @@ function App() {
                   <h2>
                     {t("Le Sénégal entreprend.")}
                     <br />
-                    {t("Sa sécurité doit suivre.")}
+                    {t("Ses infrastructures doivent suivre.")}
                   </h2>
                 </div>
                 <p>
                   {t(
-                    "Un même besoin de visibilité. Des réalités métier différentes.",
+                    "Chaque secteur a ses contraintes. Nos domaines se combinent pour y répondre.",
                   )}
                 </p>
               </div>
@@ -567,23 +406,33 @@ function App() {
                 {[
                   {
                     n: "Finance & assurance",
-                    t: "Prioriser les vulnérabilités qui exposent les services critiques et mieux éclairer les décisions de risque.",
+                    t: "Protéger les services critiques, fiabiliser les infrastructures et mieux éclairer les décisions de risque.",
                     icon: Layers,
                   },
                   {
                     n: "Entreprises & PME",
-                    t: "Commencer par un périmètre réaliste, identifier les faiblesses et structurer les actions de correction.",
+                    t: "Commencer par un périmètre réaliste (sécurité, réseau, hébergement), puis faire évoluer l’ensemble.",
                     icon: Network,
                   },
                   {
-                    n: "Secteur public",
-                    t: "Améliorer la connaissance du parc et organiser une démarche de réduction des expositions.",
+                    n: "Secteur public & collectivités",
+                    t: "Connaître le parc, sécuriser les services aux usagers et moderniser l’eau et l’assainissement.",
                     icon: ShieldCheck,
                   },
                   {
                     n: "Industrie & infrastructures",
                     t: "Développer la visibilité sur les environnements IT et OT en tenant compte des contraintes d’exploitation.",
                     icon: Factory,
+                  },
+                  {
+                    n: "Agriculture & hydraulique rurale",
+                    t: "Pompage solaire, irrigation économe et suivi à distance des forages et des réseaux.",
+                    icon: Sprout,
+                  },
+                  {
+                    n: "Hôpitaux & cliniques",
+                    t: "Imagerie, maintenance biomédicale, oxygène, énergie de secours et protection des données de santé.",
+                    icon: Stethoscope,
                   },
                 ].map((s) => (
                   <article key={t(s.n)}>
@@ -965,9 +814,17 @@ function ArrowDownIcon() {
     />
   );
 }
-normalizeLegacyRoute();
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+export { App };
+// Navigateur : hydrate la page pré-rendue (build) ou la crée (développement).
+// Au pré-rendu, ce module est importé sans fenêtre et ne monte rien.
+if (typeof window !== "undefined" && !import.meta.env.SSR) {
+  normalizeLegacyRoute();
+  const root = document.getElementById("root")!;
+  const app = (
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+  if (root.firstElementChild) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+}

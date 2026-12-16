@@ -26,12 +26,17 @@ export type Domain = {
   text: string;
   items: string[];
   action: string;
+  headline: string;
+  /** Photo du secteur (public/images), ou null : dégradé de couleur. */
+  image: string | null;
+  imageAlt: string;
   icon: LucideIcon;
 };
 
 export function getDomains(language: Language): Domain[] {
-  return domainData.map(({ id, fr, en }) => ({
+  return domainData.map(({ id, image, fr, en }) => ({
     id,
+    image,
     ...(language === "en" ? en : fr),
     icon: domainIcons[id],
   }));
