@@ -2,6 +2,7 @@
   {
     "id": "exposure",
     "category": "cyber",
+    "partners": ["tenable"],
     "fr": {
       "label": "Une vision d’ensemble",
       "text": "Rapprochez les informations de plusieurs surfaces d’attaque pour comprendre les expositions qui comptent pour votre activité.",
@@ -46,6 +47,7 @@
   {
     "id": "vulnerabilities",
     "category": "cyber",
+    "partners": ["tenable", "cyberhorse"],
     "fr": {
       "label": "La maîtrise des vulnérabilités",
       "text": "Organisez la découverte, l’évaluation et le suivi des vulnérabilités de vos actifs dans une démarche pilotée depuis le cloud.",
@@ -90,6 +92,7 @@
   {
     "id": "audit",
     "category": "cyber",
+    "partners": ["tenable", "cyberhorse"],
     "fr": {
       "label": "Le point de départ technique",
       "text": "Réalisez des évaluations de vulnérabilités et de configuration sur un périmètre technique clairement autorisé.",
@@ -134,6 +137,7 @@
   {
     "id": "cloud-security",
     "category": "cyber",
+    "partners": ["tenable"],
     "fr": {
       "label": "Le cloud, sous contrôle",
       "text": "Examinez les risques de configuration et de permissions qui peuvent exposer vos environnements cloud.",
@@ -178,6 +182,7 @@
   {
     "id": "identity",
     "category": "cyber",
+    "partners": ["tenable"],
     "fr": {
       "label": "Des identités mieux protégées",
       "text": "Repérez les faiblesses des infrastructures d’identité et les conditions qui peuvent faciliter une progression d’attaque.",
@@ -222,6 +227,7 @@
   {
     "id": "industrial",
     "category": "cyber",
+    "partners": ["tenable"],
     "fr": {
       "label": "La continuité des opérations",
       "text": "Développez la visibilité sur les actifs et les expositions de vos environnements industriels, avec une approche adaptée à leur sensibilité.",
@@ -266,6 +272,7 @@
   {
     "id": "monitoring",
     "category": "cyber",
+    "partners": ["cyberhorse"],
     "fr": {
       "label": "Détecter et comprendre",
       "text": "Rapprochez les journaux, alertes et événements utiles pour organiser la détection et le traitement des incidents.",
@@ -310,6 +317,7 @@
   {
     "id": "applications",
     "category": "cyber",
+    "partners": ["tenable", "cyberhorse"],
     "fr": {
       "label": "Vos applications, côté sécurité",
       "text": "Évaluez les applications web autorisées afin d’identifier des faiblesses exploitables depuis leur surface applicative.",
@@ -354,6 +362,7 @@
   {
     "id": "attack-surface",
     "category": "cyber",
+    "partners": ["tenable"],
     "fr": {
       "label": "Votre exposition vue de l’extérieur",
       "text": "Améliorez la connaissance des actifs accessibles depuis Internet et des expositions à investiguer.",
@@ -921,6 +930,490 @@
         "Agree on timeline, budget and acceptance criteria."
       ],
       "licensing": "Architecture, equipment, installation conditions and service levels are defined after assessment. The quotation specifies services, responsibilities and any required authorizations. No numerical capacity or availability guarantee is made without a suitable commitment."
+    }
+  },
+  {
+    "id": "water-pumping",
+    "category": "water",
+    "fr": {
+      "label": "Une eau disponible, même loin du réseau",
+      "text": "Remplacez le diesel ou la pompe manuelle par un pompage solaire dimensionné pour votre forage et vos besoins.",
+      "tags": ["Pompage solaire", "Forage", "Télésuivi"],
+      "best": "Les villages, exploitations, écoles, centres de santé et sites isolés sans réseau fiable.",
+      "overview": "Un système de pompage solaire associe un forage, une pompe, un champ photovoltaïque et un réservoir surélevé. Son dimensionnement dépend du débit du forage, de la hauteur à franchir, de l’ensoleillement et des besoins journaliers. L’hybridation avec stockage stabilise le débit en fin de journée. Un suivi à distance du débit, de la production et des pannes permet d’intervenir avant l’interruption du service.",
+      "capabilities": [
+        "Étudier le forage, les besoins journaliers et les conditions du site.",
+        "Dimensionner la pompe, le champ solaire et le stockage.",
+        "Mettre en place le télésuivi et le plan de maintenance."
+      ],
+      "example": "Remplacer une motopompe diesel par un pompage solaire avec château d’eau pour alimenter un village et son école.",
+      "prerequisites": [
+        "Définir le site, les usages et les responsables concernés.",
+        "Recueillir les données disponibles : ressource, analyses, plans et consommations.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, l’architecture et les niveaux de service sont définis après étude. Le devis précise les prestations, les responsabilités et les autorisations nécessaires. Aucun débit ni aucune qualité d’eau chiffrés ne sont garantis sans engagement adapté.",
+      "name": "Pompage solaire & adduction"
+    },
+    "en": {
+      "label": "Water on tap, even off the grid",
+      "text": "Replace diesel or hand pumps with solar pumping sized for your borehole and your daily needs.",
+      "tags": ["Solar pumping", "Borehole", "Remote monitoring"],
+      "best": "Villages, farms, schools, health centers and remote sites without a reliable network.",
+      "overview": "A solar pumping system combines a borehole, a pump, a photovoltaic array and an elevated tank. Sizing depends on borehole yield, pumping head, solar exposure and daily demand. Hybrid operation with storage keeps the flow steady at the end of the day. Remote monitoring of flow, production and faults makes it possible to act before the service stops.",
+      "capabilities": [
+        "Assess the borehole, daily demand and site conditions.",
+        "Size the pump, solar array and storage.",
+        "Set up remote monitoring and the maintenance plan."
+      ],
+      "example": "Replace a diesel pump with solar pumping and a water tower to supply a village and its school.",
+      "prerequisites": [
+        "Define the site, uses and accountable owners.",
+        "Collect available data: water resource, analyses, plans and consumption.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, architecture and service levels are defined after assessment. The quotation specifies services, responsibilities and required authorizations. No numerical flow rate or water quality is guaranteed without a suitable commitment.",
+      "name": "Solar pumping & water supply"
+    }
+  },
+  {
+    "id": "water-treatment",
+    "category": "water",
+    "fr": {
+      "label": "Une eau sûre à la sortie du robinet",
+      "text": "Traitez une eau de forage, de surface, saumâtre ou de mer avec des unités adaptées à votre volume.",
+      "tags": ["Filtration", "Osmose inverse", "Unités conteneurisées"],
+      "best": "Les collectivités, industries, hôtels et zones touchées par le fluor ou la salinité.",
+      "overview": "Le choix du traitement découle d’une analyse de l’eau brute : turbidité, salinité, fer, fluor et bactéries. Les solutions vont de la filtration avec désinfection à l’osmose inverse pour les eaux saumâtres, fluorées ou marines. Les unités en conteneur raccourcissent la mise en service. L’énergie, la gestion des rejets, les consommables et le modèle d’exploitation doivent être prévus dès l’étude, faute de quoi l’unité s’arrête.",
+      "capabilities": [
+        "Analyser l’eau brute et définir la filière de traitement.",
+        "Dimensionner l’unité, son énergie et la gestion des rejets.",
+        "Organiser l’exploitation, les consommables et le contrôle qualité."
+      ],
+      "example": "Équiper une commune du bassin arachidier d’une unité compacte qui réduit le fluor et le sel, avec un exploitant formé.",
+      "prerequisites": [
+        "Définir le site, les usages et les responsables concernés.",
+        "Recueillir les données disponibles : ressource, analyses, plans et consommations.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, l’architecture et les niveaux de service sont définis après étude. Le devis précise les prestations, les responsabilités et les autorisations nécessaires. Aucun débit ni aucune qualité d’eau chiffrés ne sont garantis sans engagement adapté.",
+      "name": "Potabilisation & dessalement"
+    },
+    "en": {
+      "label": "Safe water from every tap",
+      "text": "Treat borehole, surface, brackish or sea water with units sized for your volume.",
+      "tags": ["Filtration", "Reverse osmosis", "Containerized units"],
+      "best": "Local authorities, industries, hotels and areas affected by fluoride or salinity.",
+      "overview": "The treatment choice follows an analysis of the raw water: turbidity, salinity, iron, fluoride and bacteria. Options range from filtration with disinfection to reverse osmosis for brackish, fluoride-rich or sea water. Containerized units shorten commissioning. Power, brine management, consumables and the operating model must be planned from the start, otherwise the unit stops.",
+      "capabilities": [
+        "Analyze the raw water and define the treatment process.",
+        "Size the unit, its power supply and brine management.",
+        "Organize operation, consumables and quality control."
+      ],
+      "example": "Equip a town in the groundnut basin with a compact unit that reduces fluoride and salt, run by a trained operator.",
+      "prerequisites": [
+        "Define the site, uses and accountable owners.",
+        "Collect available data: water resource, analyses, plans and consumption.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, architecture and service levels are defined after assessment. The quotation specifies services, responsibilities and required authorizations. No numerical flow rate or water quality is guaranteed without a suitable commitment.",
+      "name": "Drinking water & desalination"
+    }
+  },
+  {
+    "id": "water-losses",
+    "category": "water",
+    "fr": {
+      "label": "Retrouver l’eau produite mais non facturée",
+      "text": "Localisez les fuites et les pertes commerciales grâce à la sectorisation, aux capteurs et à l’analyse des données.",
+      "tags": ["Eau non facturée", "Détection de fuites", "Sectorisation"],
+      "best": "Les exploitants de réseaux, délégataires et gestionnaires de grands sites.",
+      "overview": "Une partie importante de l’eau produite se perd en fuites, en erreurs de comptage ou en branchements irréguliers. La démarche commence par un bilan hydrique, puis par un découpage du réseau en secteurs mesurés. La détection combine l’écoute acoustique, la mesure de pression, l’analyse des données de débit et, sur les grands linéaires, l’imagerie satellite. Les gains se mesurent secteur par secteur.",
+      "capabilities": [
+        "Établir le bilan hydrique et les secteurs prioritaires.",
+        "Déployer capteurs, campagnes de détection et analyse des données.",
+        "Suivre les réparations et mesurer les gains par secteur."
+      ],
+      "example": "Sectoriser un quartier pilote et réduire ses pertes avant d’étendre la démarche à l’ensemble du réseau.",
+      "prerequisites": [
+        "Définir le site, les usages et les responsables concernés.",
+        "Recueillir les données disponibles : ressource, analyses, plans et consommations.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, l’architecture et les niveaux de service sont définis après étude. Le devis précise les prestations, les responsabilités et les autorisations nécessaires. Aucun débit ni aucune qualité d’eau chiffrés ne sont garantis sans engagement adapté.",
+      "name": "Réduction des pertes d’eau"
+    },
+    "en": {
+      "label": "Recover water produced but never billed",
+      "text": "Locate leaks and commercial losses through network zoning, sensors and data analysis.",
+      "tags": ["Non-revenue water", "Leak detection", "District metering"],
+      "best": "Network operators, concession holders and managers of large sites.",
+      "overview": "A significant share of produced water is lost through leaks, metering errors or irregular connections. The approach starts with a water balance, then divides the network into metered districts. Detection combines acoustic listening, pressure measurement, flow data analysis and, on long pipelines, satellite imagery. Gains are measured district by district.",
+      "capabilities": [
+        "Build the water balance and identify priority districts.",
+        "Deploy sensors, detection campaigns and data analysis.",
+        "Track repairs and measure gains by district."
+      ],
+      "example": "Zone a pilot neighborhood and reduce its losses before extending the approach to the whole network.",
+      "prerequisites": [
+        "Define the site, uses and accountable owners.",
+        "Collect available data: water resource, analyses, plans and consumption.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, architecture and service levels are defined after assessment. The quotation specifies services, responsibilities and required authorizations. No numerical flow rate or water quality is guaranteed without a suitable commitment.",
+      "name": "Water loss reduction"
+    }
+  },
+  {
+    "id": "water-metering",
+    "category": "water",
+    "fr": {
+      "label": "Mesurer juste, facturer juste",
+      "text": "Modernisez le comptage avec la télérelève et, si besoin, le prépaiement par paiement mobile.",
+      "tags": ["Télérelève", "Prépaiement", "Paiement mobile"],
+      "best": "Les exploitants, délégataires, gestionnaires de bornes-fontaines et de grands comptes.",
+      "overview": "Les compteurs communicants suppriment la relève manuelle, signalent les consommations anormales et fiabilisent la facturation. Le prépaiement par paiement mobile sécurise les recettes et facilite l’accès des ménages modestes. Le choix de la technologie de communication, de la plateforme et de l’intégration avec la facturation se fait selon la couverture réseau et les usages.",
+      "capabilities": [
+        "Choisir les compteurs, la communication et la plateforme.",
+        "Intégrer la facturation et le paiement mobile.",
+        "Exploiter les alertes de fuite et de fraude."
+      ],
+      "example": "Équiper des bornes-fontaines de compteurs prépayés rechargeables par paiement mobile.",
+      "prerequisites": [
+        "Définir le site, les usages et les responsables concernés.",
+        "Recueillir les données disponibles : ressource, analyses, plans et consommations.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, l’architecture et les niveaux de service sont définis après étude. Le devis précise les prestations, les responsabilités et les autorisations nécessaires. Aucun débit ni aucune qualité d’eau chiffrés ne sont garantis sans engagement adapté.",
+      "name": "Comptage intelligent & prépaiement"
+    },
+    "en": {
+      "label": "Measure accurately, bill fairly",
+      "text": "Modernize metering with remote reading and, where needed, prepayment through mobile money.",
+      "tags": ["Remote reading", "Prepayment", "Mobile money"],
+      "best": "Operators, concession holders, managers of public standpipes and key accounts.",
+      "overview": "Smart meters remove manual reading, flag abnormal consumption and make billing more reliable. Prepayment through mobile money secures revenue and makes access easier for low-income households. The communication technology, platform and billing integration are chosen according to network coverage and usage.",
+      "capabilities": [
+        "Select the meters, communication technology and platform.",
+        "Integrate billing and mobile payment.",
+        "Use leak and fraud alerts."
+      ],
+      "example": "Equip public standpipes with prepaid meters topped up through mobile money.",
+      "prerequisites": [
+        "Define the site, uses and accountable owners.",
+        "Collect available data: water resource, analyses, plans and consumption.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, architecture and service levels are defined after assessment. The quotation specifies services, responsibilities and required authorizations. No numerical flow rate or water quality is guaranteed without a suitable commitment.",
+      "name": "Smart & prepaid metering"
+    }
+  },
+  {
+    "id": "wastewater",
+    "category": "water",
+    "fr": {
+      "label": "Traiter pour protéger et réutiliser",
+      "text": "Traitez les eaux usées sur site et réutilisez-les pour l’irrigation ou les usages techniques.",
+      "tags": ["Station compacte", "Réutilisation", "Conformité des rejets"],
+      "best": "Les hôtels, industries, lotissements, hôpitaux et communes sans réseau d’égout.",
+      "overview": "Les stations compactes et modulaires traitent les eaux usées au plus près de leur production. Certains procédés biologiques récents réduisent fortement l’énergie consommée. La qualité de sortie visée dépend de l’usage : rejet en milieu naturel, arrosage ou réutilisation technique. L’exploitation et le suivi des analyses conditionnent les performances dans la durée.",
+      "capabilities": [
+        "Caractériser les effluents et l’usage prévu de l’eau traitée.",
+        "Dimensionner une station compacte et son exploitation.",
+        "Organiser le suivi analytique et la conformité des rejets."
+      ],
+      "example": "Traiter les eaux usées d’un hôtel pour arroser ses espaces verts.",
+      "prerequisites": [
+        "Définir le site, les usages et les responsables concernés.",
+        "Recueillir les données disponibles : ressource, analyses, plans et consommations.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, l’architecture et les niveaux de service sont définis après étude. Le devis précise les prestations, les responsabilités et les autorisations nécessaires. Aucun débit ni aucune qualité d’eau chiffrés ne sont garantis sans engagement adapté.",
+      "name": "Assainissement & réutilisation"
+    },
+    "en": {
+      "label": "Treat to protect, then reuse",
+      "text": "Treat wastewater on site and reuse it for irrigation or technical purposes.",
+      "tags": ["Compact plant", "Water reuse", "Discharge compliance"],
+      "best": "Hotels, industries, housing developments, hospitals and towns without a sewer network.",
+      "overview": "Compact, modular plants treat wastewater close to where it is produced. Some recent biological processes greatly reduce energy use. The target output quality depends on the use: discharge to the environment, irrigation or technical reuse. Operation and analytical monitoring determine long-term performance.",
+      "capabilities": [
+        "Characterize effluents and the intended use of treated water.",
+        "Size a compact plant and its operation.",
+        "Organize analytical monitoring and discharge compliance."
+      ],
+      "example": "Treat a hotel’s wastewater to irrigate its gardens.",
+      "prerequisites": [
+        "Define the site, uses and accountable owners.",
+        "Collect available data: water resource, analyses, plans and consumption.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, architecture and service levels are defined after assessment. The quotation specifies services, responsibilities and required authorizations. No numerical flow rate or water quality is guaranteed without a suitable commitment.",
+      "name": "Wastewater treatment & reuse"
+    }
+  },
+  {
+    "id": "water-irrigation",
+    "category": "water",
+    "fr": {
+      "label": "Produire plus avec moins d’eau",
+      "text": "Passez au goutte-à-goutte et au pilotage de l’irrigation pour économiser l’eau et augmenter les rendements.",
+      "tags": ["Goutte-à-goutte", "Fertirrigation", "Pilotage"],
+      "best": "Les exploitations agricoles, coopératives, périmètres irrigués et agro-industries.",
+      "overview": "Le goutte-à-goutte apporte l’eau et les nutriments au pied de la plante, ce qui réduit les pertes et permet plusieurs cycles de culture par an. Il s’associe bien au pompage solaire pour les petits périmètres. Le dimensionnement tient compte des sols, des cultures, de la ressource et de la qualité de l’eau. La formation des exploitants est déterminante pour les résultats.",
+      "capabilities": [
+        "Étudier les sols, les cultures et la ressource disponible.",
+        "Concevoir le réseau, la filtration et la fertirrigation.",
+        "Former les exploitants et suivre les rendements."
+      ],
+      "example": "Équiper une coopérative maraîchère d’un goutte-à-goutte alimenté par pompage solaire.",
+      "prerequisites": [
+        "Définir le site, les usages et les responsables concernés.",
+        "Recueillir les données disponibles : ressource, analyses, plans et consommations.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, l’architecture et les niveaux de service sont définis après étude. Le devis précise les prestations, les responsabilités et les autorisations nécessaires. Aucun débit ni aucune qualité d’eau chiffrés ne sont garantis sans engagement adapté.",
+      "name": "Irrigation économe"
+    },
+    "en": {
+      "label": "Grow more with less water",
+      "text": "Move to drip irrigation and irrigation scheduling to save water and raise yields.",
+      "tags": ["Drip irrigation", "Fertigation", "Scheduling"],
+      "best": "Farms, cooperatives, irrigation schemes and agribusinesses.",
+      "overview": "Drip irrigation delivers water and nutrients to the root of each plant, reducing losses and allowing several growing cycles a year. It pairs well with solar pumping on small schemes. Sizing takes into account soils, crops, the water resource and water quality. Training growers is decisive for results.",
+      "capabilities": [
+        "Assess soils, crops and the available water resource.",
+        "Design the network, filtration and fertigation.",
+        "Train growers and track yields."
+      ],
+      "example": "Equip a market-gardening cooperative with drip irrigation fed by solar pumping.",
+      "prerequisites": [
+        "Define the site, uses and accountable owners.",
+        "Collect available data: water resource, analyses, plans and consumption.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, architecture and service levels are defined after assessment. The quotation specifies services, responsibilities and required authorizations. No numerical flow rate or water quality is guaranteed without a suitable commitment.",
+      "name": "Water-efficient irrigation"
+    }
+  },
+  {
+    "id": "medical-imaging",
+    "category": "health",
+    "fr": {
+      "label": "Le bon équipement pour le bon diagnostic",
+      "text": "Choisissez et installez scanner, radiologie, échographie ou IRM selon votre activité, votre site et vos équipes.",
+      "tags": ["Scanner", "Radiologie", "Échographie"],
+      "best": "Les hôpitaux, cliniques et centres d’imagerie qui créent ou renouvellent un service.",
+      "overview": "Le choix d’un équipement d’imagerie dépend du volume d’examens, des spécialités, des locaux et des compétences disponibles. Un scanner ou un appareil de radiologie impose un local adapté à la radioprotection, une alimentation électrique stable, une climatisation et des autorisations réglementaires. L’étude couvre aussi la formation, la maintenance et la disponibilité des pièces, qui conditionnent la durée de vie réelle de l’équipement.",
+      "capabilities": [
+        "Définir le besoin clinique et le dimensionnement de l’équipement.",
+        "Préparer le local, l’énergie et les dossiers d’autorisation.",
+        "Organiser l’installation, la formation et le contrat de maintenance."
+      ],
+      "example": "Équiper un hôpital régional d’un scanner pour ses urgences, avec local adapté, onduleur et maintenance préventive.",
+      "prerequisites": [
+        "Définir l’établissement, les services et les responsables concernés.",
+        "Recueillir les plans, l’inventaire existant et les contraintes du site.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, les prestations et les niveaux de service sont définis après étude, en lien avec des fabricants et distributeurs agréés. Le devis précise les responsabilités, les autorisations réglementaires applicables et les conditions de maintenance. Aucune performance clinique n’est garantie.",
+      "name": "Imagerie médicale"
+    },
+    "en": {
+      "label": "The right equipment for the right diagnosis",
+      "text": "Select and install CT, X-ray, ultrasound or MRI equipment to match your activity, site and teams.",
+      "tags": ["CT scanner", "X-ray", "Ultrasound"],
+      "best": "Hospitals, clinics and imaging centers creating or renewing an imaging department.",
+      "overview": "The choice of imaging equipment depends on exam volume, specialties, premises and available skills. A CT scanner or X-ray unit requires a room built for radiation protection, a stable power supply, air conditioning and regulatory authorizations. The assessment also covers training, maintenance and spare parts availability, which determine the equipment’s real service life.",
+      "capabilities": [
+        "Define the clinical need and size the equipment.",
+        "Prepare the room, power supply and authorization files.",
+        "Organize installation, training and the maintenance contract."
+      ],
+      "example": "Equip a regional hospital with a CT scanner for its emergency department, with a suitable room, UPS and preventive maintenance.",
+      "prerequisites": [
+        "Define the facility, departments and accountable owners.",
+        "Collect floor plans, the existing inventory and site constraints.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, services and service levels are defined after assessment, working with approved manufacturers and distributors. The quotation specifies responsibilities, applicable regulatory authorizations and maintenance conditions. No clinical performance is guaranteed.",
+      "name": "Medical imaging"
+    }
+  },
+  {
+    "id": "biomedical-maintenance",
+    "category": "health",
+    "fr": {
+      "label": "Des équipements qui restent en service",
+      "text": "Inventoriez votre parc, planifiez la maintenance préventive et réduisez les arrêts d’équipements critiques.",
+      "tags": ["Inventaire", "Maintenance préventive", "Pièces détachées"],
+      "best": "Les établissements de santé, directions des équipements et programmes de santé.",
+      "overview": "Une part importante des équipements médicaux s’arrête faute de maintenance, de pièces ou de compétences. La démarche commence par un inventaire complet du parc et de son état. Elle se poursuit par un plan de maintenance préventive, un suivi des pannes, un stock de pièces critiques et la formation des techniciens. Un registre numérique facilite les décisions de réparation ou de renouvellement.",
+      "capabilities": [
+        "Inventorier le parc et évaluer son état.",
+        "Mettre en place la maintenance préventive et le suivi des pannes.",
+        "Former les techniciens et organiser les pièces critiques."
+      ],
+      "example": "Établir l’inventaire d’un hôpital et un plan de maintenance de ses équipements critiques.",
+      "prerequisites": [
+        "Définir l’établissement, les services et les responsables concernés.",
+        "Recueillir les plans, l’inventaire existant et les contraintes du site.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, les prestations et les niveaux de service sont définis après étude, en lien avec des fabricants et distributeurs agréés. Le devis précise les responsabilités, les autorisations réglementaires applicables et les conditions de maintenance. Aucune performance clinique n’est garantie.",
+      "name": "Maintenance biomédicale"
+    },
+    "en": {
+      "label": "Equipment that stays in service",
+      "text": "Inventory your equipment, plan preventive maintenance and reduce downtime of critical devices.",
+      "tags": ["Inventory", "Preventive maintenance", "Spare parts"],
+      "best": "Healthcare facilities, equipment departments and health programs.",
+      "overview": "A large share of medical equipment stops working for lack of maintenance, spare parts or skills. The approach starts with a complete inventory of the equipment and its condition. It continues with a preventive maintenance plan, fault tracking, a stock of critical spare parts and technician training. A digital register supports repair or replacement decisions.",
+      "capabilities": [
+        "Inventory the equipment and assess its condition.",
+        "Set up preventive maintenance and fault tracking.",
+        "Train technicians and organize critical spare parts."
+      ],
+      "example": "Build a hospital’s equipment inventory and a maintenance plan for its critical devices.",
+      "prerequisites": [
+        "Define the facility, departments and accountable owners.",
+        "Collect floor plans, the existing inventory and site constraints.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, services and service levels are defined after assessment, working with approved manufacturers and distributors. The quotation specifies responsibilities, applicable regulatory authorizations and maintenance conditions. No clinical performance is guaranteed.",
+      "name": "Biomedical maintenance"
+    }
+  },
+  {
+    "id": "teleradiology",
+    "category": "health",
+    "fr": {
+      "label": "Un examen réalisé ici, interprété partout",
+      "text": "Stockez, partagez et faites interpréter les images médicales à distance, en protégeant les données de santé.",
+      "tags": ["PACS", "Télé-radiologie", "Données de santé"],
+      "best": "Les hôpitaux régionaux, centres d’imagerie et réseaux d’établissements.",
+      "overview": "Un système d’archivage et de transmission d’images (PACS) centralise les examens et permet leur interprétation à distance par un radiologue. Il réduit les délais en région, où les radiologues sont rares. Le projet doit prévoir le débit nécessaire, un stockage local qui fonctionne pendant les coupures, l’hébergement des données et les déclarations exigées pour les données de santé.",
+      "capabilities": [
+        "Concevoir l’architecture PACS, le stockage et le réseau.",
+        "Organiser les circuits d’interprétation à distance.",
+        "Préparer la sécurité et les obligations liées aux données de santé."
+      ],
+      "example": "Relier le scanner d’un hôpital régional à des radiologues de Dakar pour réduire le délai des comptes rendus.",
+      "prerequisites": [
+        "Définir l’établissement, les services et les responsables concernés.",
+        "Recueillir les plans, l’inventaire existant et les contraintes du site.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, les prestations et les niveaux de service sont définis après étude, en lien avec des fabricants et distributeurs agréés. Le devis précise les responsabilités, les autorisations réglementaires applicables et les conditions de maintenance. Aucune performance clinique n’est garantie.",
+      "name": "Télé-radiologie & PACS"
+    },
+    "en": {
+      "label": "Scanned here, read anywhere",
+      "text": "Store, share and have medical images read remotely while protecting health data.",
+      "tags": ["PACS", "Teleradiology", "Health data"],
+      "best": "Regional hospitals, imaging centers and healthcare networks.",
+      "overview": "A picture archiving and communication system (PACS) centralizes exams and lets a radiologist read them remotely. It shortens turnaround times in regions where radiologists are scarce. The project must plan the required bandwidth, local storage that keeps working during outages, data hosting and the filings required for health data.",
+      "capabilities": [
+        "Design the PACS architecture, storage and network.",
+        "Organize remote reading workflows.",
+        "Prepare security and health data obligations."
+      ],
+      "example": "Connect a regional hospital’s CT scanner to radiologists in Dakar to shorten report turnaround.",
+      "prerequisites": [
+        "Define the facility, departments and accountable owners.",
+        "Collect floor plans, the existing inventory and site constraints.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, services and service levels are defined after assessment, working with approved manufacturers and distributors. The quotation specifies responsibilities, applicable regulatory authorizations and maintenance conditions. No clinical performance is guaranteed.",
+      "name": "Teleradiology & PACS"
+    }
+  },
+  {
+    "id": "medical-oxygen",
+    "category": "health",
+    "fr": {
+      "label": "L’oxygène produit sur place",
+      "text": "Produisez l’oxygène médical sur site et sécurisez sa distribution, avec une alimentation solaire si nécessaire.",
+      "tags": ["Production PSA", "Distribution", "Énergie solaire"],
+      "best": "Les hôpitaux, centres de santé et programmes de santé publique.",
+      "overview": "Une unité PSA extrait l’oxygène de l’air ambiant et réduit la dépendance aux bouteilles livrées. Le dimensionnement dépend de la consommation des services, de la distribution prévue et de la qualité de l’énergie. Une alimentation solaire peut garantir la production pendant les coupures. Sans exploitation ni maintenance organisées, ces unités s’arrêtent : le contrat de service fait partie du projet.",
+      "capabilities": [
+        "Évaluer la consommation et le mode de distribution.",
+        "Dimensionner l’unité, son énergie et son stockage.",
+        "Organiser l’exploitation, le contrôle de pureté et la maintenance."
+      ],
+      "example": "Installer une unité d’oxygène alimentée par le solaire pour la maternité et la néonatologie d’un hôpital.",
+      "prerequisites": [
+        "Définir l’établissement, les services et les responsables concernés.",
+        "Recueillir les plans, l’inventaire existant et les contraintes du site.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, les prestations et les niveaux de service sont définis après étude, en lien avec des fabricants et distributeurs agréés. Le devis précise les responsabilités, les autorisations réglementaires applicables et les conditions de maintenance. Aucune performance clinique n’est garantie.",
+      "name": "Oxygène médical"
+    },
+    "en": {
+      "label": "Oxygen produced on site",
+      "text": "Produce medical oxygen on site and secure its distribution, with solar power where needed.",
+      "tags": ["PSA production", "Distribution", "Solar power"],
+      "best": "Hospitals, health centers and public health programs.",
+      "overview": "A PSA unit extracts oxygen from ambient air and reduces dependence on delivered cylinders. Sizing depends on departmental consumption, the planned distribution and power quality. A solar supply can keep production running during outages. Without organized operation and maintenance these units stop working: the service contract is part of the project.",
+      "capabilities": [
+        "Assess consumption and the distribution method.",
+        "Size the unit, its power supply and storage.",
+        "Organize operation, purity checks and maintenance."
+      ],
+      "example": "Install a solar-powered oxygen unit for a hospital’s maternity and neonatal wards.",
+      "prerequisites": [
+        "Define the facility, departments and accountable owners.",
+        "Collect floor plans, the existing inventory and site constraints.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, services and service levels are defined after assessment, working with approved manufacturers and distributors. The quotation specifies responsibilities, applicable regulatory authorizations and maintenance conditions. No clinical performance is guaranteed.",
+      "name": "Medical oxygen"
+    }
+  },
+  {
+    "id": "health-power",
+    "category": "health",
+    "fr": {
+      "label": "Pas de soins sans courant",
+      "text": "Sécurisez l’alimentation des équipements critiques et la chaîne du froid avec onduleurs, solaire et stockage.",
+      "tags": ["Onduleurs", "Solaire hybride", "Chaîne du froid"],
+      "best": "Les hôpitaux, centres de santé, laboratoires et dépôts de vaccins.",
+      "overview": "Les coupures et les variations de tension endommagent les équipements médicaux et interrompent les soins. Une étude des charges critiques permet de dimensionner onduleurs, groupes, solaire et batteries. Les réfrigérateurs à vaccins et les laboratoires demandent une continuité et une surveillance des températures. Ce domaine s’appuie sur notre expertise énergie et supervision des data centers.",
+      "capabilities": [
+        "Mesurer les charges critiques et la qualité du courant.",
+        "Dimensionner onduleurs, solaire et stockage.",
+        "Surveiller l’énergie et la température à distance."
+      ],
+      "example": "Sécuriser l’alimentation d’un bloc opératoire et des réfrigérateurs à vaccins d’un centre de santé.",
+      "prerequisites": [
+        "Définir l’établissement, les services et les responsables concernés.",
+        "Recueillir les plans, l’inventaire existant et les contraintes du site.",
+        "Convenir du calendrier, du budget et des critères de recette."
+      ],
+      "licensing": "Les équipements, les prestations et les niveaux de service sont définis après étude, en lien avec des fabricants et distributeurs agréés. Le devis précise les responsabilités, les autorisations réglementaires applicables et les conditions de maintenance. Aucune performance clinique n’est garantie.",
+      "name": "Énergie & froid médical"
+    },
+    "en": {
+      "label": "No care without power",
+      "text": "Secure power to critical equipment and the cold chain with UPS, solar and storage.",
+      "tags": ["UPS", "Hybrid solar", "Cold chain"],
+      "best": "Hospitals, health centers, laboratories and vaccine stores.",
+      "overview": "Outages and voltage fluctuations damage medical equipment and interrupt care. An assessment of critical loads makes it possible to size UPS units, generators, solar and batteries. Vaccine refrigerators and laboratories require continuity and temperature monitoring. This field builds on our data center power and monitoring expertise.",
+      "capabilities": [
+        "Measure critical loads and power quality.",
+        "Size UPS, solar and storage.",
+        "Monitor power and temperature remotely."
+      ],
+      "example": "Secure power for a health center’s operating room and vaccine refrigerators.",
+      "prerequisites": [
+        "Define the facility, departments and accountable owners.",
+        "Collect floor plans, the existing inventory and site constraints.",
+        "Agree on timeline, budget and acceptance criteria."
+      ],
+      "licensing": "Equipment, services and service levels are defined after assessment, working with approved manufacturers and distributors. The quotation specifies responsibilities, applicable regulatory authorizations and maintenance conditions. No clinical performance is guaranteed.",
+      "name": "Medical power & cold chain"
     }
   }
 ]

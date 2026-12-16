@@ -20,12 +20,12 @@ export function PageIntro({
       fr: [
         "Nos solutions",
         "Des réponses concrètes à vos enjeux numériques.",
-        `Explorez ${catalogue.length} offres de cybersécurité, de data centers et de télécommunications. Choisissez un domaine ou découvrez une fiche détaillée.`,
+        `Explorez ${catalogue.length} offres de cybersécurité, de data centers, de télécommunications, d’eau et de santé. Choisissez un domaine ou découvrez une fiche détaillée.`,
       ],
       en: [
         "Our solutions",
         "Practical answers to your digital challenges.",
-        `Explore ${catalogue.length} cybersecurity, data center and telecommunications offerings. Choose a field or read a detailed solution.`,
+        `Explore ${catalogue.length} cybersecurity, data center, telecommunications, water and healthcare offerings. Choose a field or read a detailed solution.`,
       ],
     },
     resources: {

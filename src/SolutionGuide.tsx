@@ -156,8 +156,8 @@ export function SolutionGuide({
         <div className="guide-intro-note">
           <p>
             {en
-              ? "Select a cybersecurity, data center or telecommunications solution to explore its use cases, preparation requirements and scope."
-              : "Sélectionnez une solution de cybersécurité, de data centers ou de télécommunications pour découvrir ses usages, ses prérequis et son périmètre."}
+              ? "Select a cybersecurity, data center, telecommunications, water or healthcare solution to explore its use cases, preparation requirements and scope."
+              : "Sélectionnez une solution de cybersécurité, de data centers, de télécommunications, d’eau ou de santé pour découvrir ses usages, ses prérequis et son périmètre."}
           </p>
         </div>
       )}
