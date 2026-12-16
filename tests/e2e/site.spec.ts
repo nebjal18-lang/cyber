@@ -8,6 +8,16 @@ const catalog: { id: string; category: string }[] = JSON.parse(
 const domains: { id: string; fr: Localized; en: Localized }[] = JSON.parse(
   readFileSync(new URL("../../src/domains.json", import.meta.url), "utf8"),
 );
+const partners: {
+  id: string;
+  name: string;
+  url: string;
+  fr: { mention: string };
+  en: { mention: string };
+}[] = JSON.parse(
+  readFileSync(new URL("../../src/partners.json", import.meta.url), "utf8"),
+);
+const partnerUrls = partners.map((partner) => partner.url);
 const countIn = (domain: string) =>
   catalog.filter((product) => product.category === domain).length;
 const firstIn = (domain: string) =>
@@ -330,10 +340,13 @@ test("chaque domaine, offres génériques et demandes préremplies", async ({
     await expect(page.locator("#guide-select")).toHaveValue(lastFirst);
     await page.locator(".guide-summary .button").click();
     await expect(page.locator("select[name=solution]")).toHaveValue(lastFirst);
-    await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
-    expect(await page.locator("body").innerText()).not.toMatch(
-      new RegExp(["ten", "able"].join("") + "|" + ["nes", "sus"].join(""), "i"),
-    );
+    const external = await page
+      .locator('main a[href^="http"]')
+      .evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href));
+    for (const href of external)
+      expect(partnerUrls).toContain(href);
+    const body = await page.locator("body").innerText();
+    expect(body).not.toMatch(/nessus|notre SOC|our SOC|99[.,]9 ?%|90 ?%/i);
   }
 });
 
@@ -548,5 +561,43 @@ test("pages dédiées accessibles directement, après actualisation et dans les 
         ).toBeTruthy();
       }
     }
+  }
+});
+
+test("partenaires présentés avec des formulations prudentes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const language of ["fr", "en"] as const) {
+    await page.goto(`/?lang=${language}`);
+    const section = page.locator("#partenaires");
+    for (const partner of partners) {
+      const link = section.locator(`a[href="${partner.url}"]`);
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(section).toContainText(partner.name);
+    }
+    await expect(section.locator("img")).toHaveCount(0);
+    await page.goto(`/solutions?lang=${language}&categorie=cyber#solutions`);
+    for (const partner of partners)
+      await expect(
+        page.locator(".product .partner-mentions a", {
+          hasText: partner[language].mention,
+        }),
+      ).not.toHaveCount(0);
+    await page.goto(`/solutions?lang=${language}&categorie=water#solutions`);
+    await expect(page.locator(".product .partner-mentions")).toHaveCount(0);
+    for (const domain of ["water", "health"]) {
+      await page.goto(`/solutions?lang=${language}&categorie=${domain}#solutions`);
+      const audit = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(audit.violations.map((v) => v.id)).toEqual([]);
+    }
+    await page.goto(`/?lang=${language}`);
+    const results = await new AxeBuilder({ page: page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
   }
 });

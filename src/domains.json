@@ -67,5 +67,51 @@
       ],
       "action": "Explore telecommunications"
     }
+  },
+  {
+    "id": "water",
+    "fr": {
+      "name": "Eau et assainissement",
+      "text": "Sécuriser l’accès à l’eau, réduire les pertes et valoriser chaque mètre cube, des villages aux réseaux urbains.",
+      "items": [
+        "Pompage solaire & potabilisation",
+        "Pertes d’eau & comptage intelligent",
+        "Assainissement & irrigation économe"
+      ],
+      "action": "Explorer les solutions eau"
+    },
+    "en": {
+      "name": "Water & sanitation",
+      "text": "Secure water access, reduce losses and make every cubic meter count, from villages to urban networks.",
+      "items": [
+        "Solar pumping & drinking water",
+        "Water losses & smart metering",
+        "Sanitation & efficient irrigation"
+      ],
+      "action": "Explore water solutions"
+    }
+  },
+  {
+    "id": "health",
+    "fr": {
+      "name": "Santé",
+      "text": "Équiper, connecter et maintenir les établissements de santé avec des solutions adaptées à leurs contraintes.",
+      "items": [
+        "Imagerie médicale & équipements",
+        "Maintenance biomédicale",
+        "Télé-radiologie, oxygène & énergie"
+      ],
+      "action": "Explorer les solutions santé"
+    },
+    "en": {
+      "name": "Healthcare",
+      "text": "Equip, connect and maintain healthcare facilities with solutions built around their constraints.",
+      "items": [
+        "Medical imaging & equipment",
+        "Biomedical maintenance",
+        "Teleradiology, oxygen & power"
+      ],
+      "action": "Explore healthcare solutions"
+    }
   }
 ]

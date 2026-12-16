@@ -97,5 +97,71 @@
         "related": ["lan-wifi", "internet"]
       }
     ]
+  },
+  {
+    "id": "water",
+    "fr": "Sécuriser mon eau",
+    "en": "Secure my water",
+    "descriptionFr": "Accès, qualité, pertes et réutilisation.",
+    "descriptionEn": "Access, quality, losses and reuse.",
+    "choices": [
+      {
+        "solution": "water-pumping",
+        "fr": "Alimenter un site ou un village",
+        "en": "Supply a site or a village",
+        "related": ["water-treatment", "water-irrigation"]
+      },
+      {
+        "solution": "water-treatment",
+        "fr": "Rendre l’eau potable",
+        "en": "Make water safe to drink",
+        "related": ["water-pumping", "wastewater"]
+      },
+      {
+        "solution": "water-losses",
+        "fr": "Réduire les pertes de mon réseau",
+        "en": "Reduce losses on my network",
+        "related": ["water-metering"]
+      },
+      {
+        "solution": "water-irrigation",
+        "fr": "Économiser l’eau agricole",
+        "en": "Save water in farming",
+        "related": ["water-pumping"]
+      }
+    ]
+  },
+  {
+    "id": "health",
+    "fr": "Équiper mon établissement de santé",
+    "en": "Equip my healthcare facility",
+    "descriptionFr": "Imagerie, maintenance, oxygène et énergie.",
+    "descriptionEn": "Imaging, maintenance, oxygen and power.",
+    "choices": [
+      {
+        "solution": "medical-imaging",
+        "fr": "Équiper un service d’imagerie",
+        "en": "Equip an imaging department",
+        "related": ["teleradiology", "biomedical-maintenance"]
+      },
+      {
+        "solution": "biomedical-maintenance",
+        "fr": "Fiabiliser mes équipements",
+        "en": "Keep my equipment running",
+        "related": ["health-power"]
+      },
+      {
+        "solution": "teleradiology",
+        "fr": "Partager les examens à distance",
+        "en": "Share exams remotely",
+        "related": ["medical-imaging"]
+      },
+      {
+        "solution": "medical-oxygen",
+        "fr": "Sécuriser l’oxygène et l’énergie",
+        "en": "Secure oxygen and power",
+        "related": ["health-power"]
+      }
+    ]
   }
 ]

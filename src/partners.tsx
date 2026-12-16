@@ -1,4 +1,5 @@
 import partnerData from "./partners.json";
+import { ArrowUpRight } from "lucide-react";
 import type { Language } from "./i18n";
 
 // Partenaires affichés sur le site. Une entrée n'est ajoutée qu'avec une
@@ -8,8 +9,8 @@ export type Partner = {
   id: string;
   name: string;
   url: string;
-  fr: { mention: string };
-  en: { mention: string };
+  fr: { mention: string; description: string };
+  en: { mention: string; description: string };
 };
 
 const partners = partnerData as Partner[];
@@ -39,5 +40,41 @@ export function PartnerMentions({
         </li>
       ))}
     </ul>
+  );
+}
+
+export function PartnersSection({ language }: { language: Language }) {
+  if (!partners.length) return null;
+  const en = language === "en";
+  return (
+    <section id="partenaires" className="section partners">
+      <div className="section-heading">
+        <div>
+          <span className="eyebrow">{en ? "Our partners" : "Nos partenaires"}</span>
+          <h2>
+            {en
+              ? "Recognized partners for your cybersecurity."
+              : "Des partenaires reconnus pour votre cybersécurité."}
+          </h2>
+        </div>
+        <p>
+          {en
+            ? "We combine software from a specialist vendor with managed security services, coordinated by ALYAD-DEVELOPPEMENT as your single business contact."
+            : "Nous associons les logiciels d’un éditeur spécialisé et des services de sécurité managés, coordonnés par ALYAD-DEVELOPPEMENT, votre interlocuteur commercial unique."}
+        </p>
+      </div>
+      <ul className="partners-grid">
+        {partners.map((partner) => (
+          <li key={partner.id}>
+            <h3>{partner.name}</h3>
+            <p>{partner[language].description}</p>
+            <a href={partner.url} target="_blank" rel="noopener noreferrer">
+              {en ? `Visit ${partner.name}` : `Découvrir ${partner.name}`}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

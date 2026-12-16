@@ -45,7 +45,7 @@ export function CompanySection({
         intro:
           "ALYAD-DEVELOPPEMENT « AD » SUARL operates in Senegal and internationally. Its institutional presentation brings together trading and consulting with transport, logistics, technical assistance and support for industrial and extractive sectors.",
         connection:
-          "ALYAD-DEVELOPPEMENT develops a digital solutions offering spanning cybersecurity, data centers and telecommunications. Our approach brings requirements, architecture choices and project coordination together under one business contact.",
+          "ALYAD-DEVELOPPEMENT develops a digital solutions offering spanning cybersecurity, data centers, telecommunications, water and healthcare. Our approach brings requirements, architecture choices and project coordination together under one business contact.",
         activityTitle: "Our wider business activities",
         activities: [
           [
@@ -88,7 +88,7 @@ export function CompanySection({
         intro:
           "ALYAD-DEVELOPPEMENT « AD » SUARL exerce ses activités au Sénégal et à l’international. Sa présentation institutionnelle associe le négoce et le conseil au transport, à la logistique, à l’assistance technique et à l’accompagnement des secteurs industriels et extractifs.",
         connection:
-          "ALYAD-DEVELOPPEMENT développe une offre de solutions numériques en cybersécurité, data centers et télécommunications. Notre démarche relie les besoins, les choix d’architecture et la coordination du projet autour d’un interlocuteur commercial unique.",
+          "ALYAD-DEVELOPPEMENT développe une offre de solutions en cybersécurité, data centers, télécommunications, eau et santé. Notre démarche relie les besoins, les choix d’architecture et la coordination du projet autour d’un interlocuteur commercial unique.",
         activityTitle: "Nos autres domaines d’activité",
         activities: [
           [

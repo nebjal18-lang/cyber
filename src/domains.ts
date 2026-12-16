@@ -1,4 +1,11 @@
-import { ShieldCheck, Server, Radio, type LucideIcon } from "lucide-react";
+import {
+  ShieldCheck,
+  Server,
+  Radio,
+  Droplets,
+  Stethoscope,
+  type LucideIcon,
+} from "lucide-react";
 import domainData from "./domains.json";
 import type { Language } from "./i18n";
 
@@ -9,6 +16,8 @@ const domainIcons: Record<string, LucideIcon> = {
   cyber: ShieldCheck,
   datacenter: Server,
   telecom: Radio,
+  water: Droplets,
+  health: Stethoscope,
 };
 
 export type Domain = {

@@ -20,6 +20,16 @@ import {
   Phone,
   Radio,
   ShieldCheck,
+  Sun,
+  FlaskConical,
+  Waves,
+  Recycle,
+  Sprout,
+  ScanHeart,
+  Wrench,
+  MonitorSmartphone,
+  Wind,
+  BatteryCharging,
 } from "lucide-react";
 export const solutionIcons = {
   exposure: Radar,
@@ -43,6 +53,17 @@ export const solutionIcons = {
   voice: Phone,
   internet: Globe,
   radio: Radio,
+  "water-pumping": Sun,
+  "water-treatment": FlaskConical,
+  "water-losses": Waves,
+  "water-metering": Gauge,
+  wastewater: Recycle,
+  "water-irrigation": Sprout,
+  "medical-imaging": ScanHeart,
+  "biomedical-maintenance": Wrench,
+  teleradiology: MonitorSmartphone,
+  "medical-oxygen": Wind,
+  "health-power": BatteryCharging,
 };
 export function solutionIcon(id: string) {
   return solutionIcons[id as keyof typeof solutionIcons] ?? ShieldCheck;

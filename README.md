@@ -25,7 +25,9 @@ npm run test:e2e
 
 Les coordonnées et informations de société sont centralisées dans `src/company.json`, à partir de la présentation institutionnelle fournie : ALYAD-DEVELOPPEMENT « AD » SUARL, n° 72 Ngor Virage à Dakar, +221 78 291 21 11, R.C. SN DKR 2023 B 34040 et NINEA 010526210. Le fichier est utilisé par l’interface, les métadonnées et l’objet des e-mails. Les faits et leurs sources sont documentés dans [IDENTITE-SOCIETE.md](docs/IDENTITE-SOCIETE.md).
 
-Le catalogue bilingue et ses 21 fiches sont dans `src/catalog.json`. La présentation de la société, de ses activités et de sa gouvernance, ainsi que les trois domaines, sont dans `src/CompanySection.tsx`. Les textes publics ne mentionnent pas les démarches de partenariat et ne prétendent pas à un statut agréé.
+Le catalogue bilingue et ses 32 fiches sont dans `src/catalog.json`. Les cinq domaines (cybersécurité, data centers, télécommunications, eau et assainissement, santé) sont décrits dans `src/domains.json`, avec leurs icônes dans `src/domains.ts`. Pour ajouter un domaine : une entrée dans `domains.json`, une icône dans `domains.ts`, une règle `.domain-<id>` dans `src/theme.css`, une question dans `src/project-options.json` et ses fiches dans `catalog.json`. Les tests unitaires vérifient chacun de ces points. La présentation de la société est dans `src/CompanySection.tsx`.
+
+Les partenaires (Tenable, Cyberhorse) sont dans `src/partners.json`. Une fiche les cite par identifiant dans son champ `partners`. Les textes publics ne prétendent pas à un statut agréé, n’affichent aucun logo partenaire sans accord écrit et ne revendiquent pas de SOC propre. Voir [IDENTITE-SOCIETE.md](docs/IDENTITE-SOCIETE.md).
 
 Le propriétaire a communiqué `contact@alyad-development.com` : cette adresse est affichée dans les contacts et utilisée par défaut pour recevoir les demandes et les expédier sous le nom ALYAD-DEVELOPPEMENT. Le numéro WhatsApp reste vide faute de confirmation. Les conditions de traitement et la durée de conservation restent à valider avant activation de l’envoi.
 

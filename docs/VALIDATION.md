@@ -61,3 +61,11 @@ L’adresse `contact@alyad-development.com` fournie par le propriétaire appara�
 Vérifications de cette mise à jour : build TypeScript/Vite réussi, 13 tests Node réussis et 8 scénarios navigateur ciblés réussis (formulaire, identité, lien e-mail, métadonnées, mobile et accessibilité anglaise). La configuration locale se charge correctement ; la clé est absente des fichiers suivis par Git et des fichiers compilés destinés au navigateur. Les envois du fournisseur sont simulés. Aucun e-mail réel, aucune vérification Resend du domaine et aucun déploiement Vercel n’ont été effectués par l’assistant.
 
 La recette complète de 34 scénarios navigateur ci-dessus correspond à la version précédente du 5 novembre ; la mise à jour du 6 novembre a été vérifiée avec les 8 scénarios ciblés pertinents. Voir `CONTACT-RESEND.md` pour l’activation côté Vercel.
+
+## Domaines eau et santé, partenaires — 16 décembre 2026
+
+Ajout des domaines « Eau et assainissement » (6 fiches) et « Santé » (5 fiches), soit 5 domaines et 32 fiches en français et en anglais, avec leurs questions d’orientation. Ajout des partenaires Tenable et Cyberhorse : section dédiée sur l’accueil, mentions sur 9 fiches cyber, questions de FAQ. Titres, méta-descriptions et accroches mis à jour. Contenu et réserves : [RECHERCHE-EAU-SANTE-PARTENAIRES.md](RECHERCHE-EAU-SANTE-PARTENAIRES.md) et [IDENTITE-SOCIETE.md](IDENTITE-SOCIETE.md).
+
+Vérifications : build TypeScript/Vite réussi, 16 tests Node réussis, 36 scénarios navigateur réussis (desktop et mobile), dont l’accessibilité axe des pages eau et santé et un contrôle des formulations des partenaires (aucun logo, aucun « notre SOC », aucun chiffre de performance d’un partenaire). Contrôle visuel du bandeau des domaines à 1440, 1000 et 390 px.
+
+Restent à valider par le propriétaire : contenu des 11 nouvelles fiches, preuves et formulations des partenariats, accord éventuel sur les logos, position réglementaire pour la santé, images définitives des domaines eau et santé (dégradés de couleur en attendant). Aucun déploiement n’a été effectué.

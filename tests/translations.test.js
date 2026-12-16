@@ -135,7 +135,11 @@ test("les partenaires cités par les fiches existent et sont complets", () => {
     assert.match(partner.url, /^https:\/\//, partner.id);
     assert.ok(partner.name.length > 1, partner.id);
     for (const lang of ["fr", "en"])
-      assert.ok(partner[lang].mention.length > 3, `${partner.id} ${lang}`);
+      for (const field of ["mention", "description"])
+        assert.ok(
+          partner[lang][field].length > 3,
+          `${partner.id} ${lang} ${field}`,
+        );
   }
   for (const product of products) {
     if (product.partners === undefined) continue;
