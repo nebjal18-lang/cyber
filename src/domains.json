@@ -1,0 +1,71 @@
+[
+  {
+    "id": "cyber",
+    "fr": {
+      "name": "Cybersécurité",
+      "text": "Comprendre les expositions, renforcer les protections et organiser vos priorités de réduction du risque.",
+      "items": [
+        "Vulnérabilités & audits",
+        "Cloud, identités & applications",
+        "Sécurité industrielle & supervision"
+      ],
+      "action": "Explorer la cybersécurité"
+    },
+    "en": {
+      "name": "Cybersecurity",
+      "text": "Understand exposures, strengthen controls and organize your risk reduction priorities.",
+      "items": [
+        "Vulnerabilities & assessments",
+        "Cloud, identity & applications",
+        "Industrial security & monitoring"
+      ],
+      "action": "Explore cybersecurity"
+    }
+  },
+  {
+    "id": "datacenter",
+    "fr": {
+      "name": "Data centers",
+      "text": "Concevoir les fondations qui soutiennent vos données, vos applications et la continuité de votre activité.",
+      "items": [
+        "Architecture & virtualisation",
+        "Stockage, sauvegarde & reprise",
+        "Énergie, refroidissement & supervision"
+      ],
+      "action": "Explorer les data centers"
+    },
+    "en": {
+      "name": "Data centers",
+      "text": "Design the foundations that support your data, applications and operational continuity.",
+      "items": [
+        "Architecture & virtualization",
+        "Storage, backup & recovery",
+        "Power, cooling & monitoring"
+      ],
+      "action": "Explore data centers"
+    }
+  },
+  {
+    "id": "telecom",
+    "fr": {
+      "name": "Télécommunications",
+      "text": "Relier les personnes, les sites et les services avec des réseaux pensés pour vos usages.",
+      "items": [
+        "LAN, Wi-Fi & fibre optique",
+        "Interconnexion & SD-WAN",
+        "Voix, Internet & liaisons radio"
+      ],
+      "action": "Explorer les télécommunications"
+    },
+    "en": {
+      "name": "Telecommunications",
+      "text": "Connect people, locations and services through networks built around your business.",
+      "items": [
+        "LAN, Wi-Fi & optical fiber",
+        "Site connectivity & SD-WAN",
+        "Voice, Internet & radio links"
+      ],
+      "action": "Explore telecommunications"
+    }
+  }
+]

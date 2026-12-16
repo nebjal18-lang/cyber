@@ -5,6 +5,7 @@ import type { Language } from "./i18n";
 import type { SitePage } from "./routing";
 import { localLink } from "./routing";
 import { solutionIcon } from "./solutionIcons";
+import catalogue from "./catalog.json";
 
 export function PageIntro({
   language,
@@ -19,12 +20,12 @@ export function PageIntro({
       fr: [
         "Nos solutions",
         "Des réponses concrètes à vos enjeux numériques.",
-        "Explorez 21 offres de cybersécurité, de data centers et de télécommunications. Choisissez un domaine ou découvrez une fiche détaillée.",
+        `Explorez ${catalogue.length} offres de cybersécurité, de data centers et de télécommunications. Choisissez un domaine ou découvrez une fiche détaillée.`,
       ],
       en: [
         "Our solutions",
         "Practical answers to your digital challenges.",
-        "Explore 21 cybersecurity, data center and telecommunications offerings. Choose a field or read a detailed solution.",
+        `Explore ${catalogue.length} cybersecurity, data center and telecommunications offerings. Choose a field or read a detailed solution.`,
       ],
     },
     resources: {

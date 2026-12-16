@@ -19,8 +19,6 @@ import {
   Mail,
   ChevronDown,
   Phone,
-  Server,
-  Radio,
 } from "lucide-react";
 import { company } from "./config";
 import { getProducts } from "./catalog";
@@ -51,17 +49,11 @@ import {
   MethodSteps,
 } from "./HomeSections";
 import { solutionIcon } from "./solutionIcons";
+import { getDomains, isDomainId } from "./domains";
 
-const icons = { cyber: ShieldCheck, datacenter: Server, telecom: Radio };
-const filters = [
-  { id: "toutes", name: "Toutes les solutions" },
-  { id: "cyber", name: "Cybersécurité" },
-  { id: "datacenter", name: "Data centers" },
-  { id: "telecom", name: "Télécommunications" },
-];
 function validCategory() {
   const id = new URLSearchParams(location.search).get("categorie");
-  return filters.some((f) => f.id === id) ? id! : "toutes";
+  return isDomainId(id) ? id : "toutes";
 }
 function App() {
   useOrganizedMotion();
@@ -71,6 +63,11 @@ function App() {
   const link = (path: string, anchor = "") =>
     localLink(path, language, {}, anchor);
   const products = getProducts(language);
+  const domains = getDomains(language);
+  const filters = [
+    { id: "toutes", name: t("Toutes les solutions") },
+    ...domains,
+  ];
   const [guide, setGuide] = useState(
     new URLSearchParams(location.search).get("fiche") || "",
   );
@@ -356,8 +353,8 @@ function App() {
               className="solution-ribbon service-ribbon"
               aria-label={t("Nos domaines")}
             >
-              {filters.slice(1).map((f) => {
-                const Icon = icons[f.id as keyof typeof icons];
+              {domains.map((f) => {
+                const Icon = f.icon;
                 return (
                   <a
                     key={f.id}
@@ -370,7 +367,7 @@ function App() {
                     )}
                   >
                     <Icon size={22} aria-hidden="true" />
-                    {t(f.name)}
+                    {f.name}
                     <ArrowUpRight size={16} />
                   </a>
                 );
@@ -404,7 +401,10 @@ function App() {
               >
                 <summary>
                   <span>
-                    {t("Explorer les 21 solutions")}
+                    {t("Explorer les {count} solutions").replace(
+                      "{count}",
+                      String(products.length),
+                    )}
                     <small>
                       {t(
                         "Des offres détaillées, organisées selon vos besoins.",
@@ -425,7 +425,7 @@ function App() {
                       aria-pressed={filter === f.id}
                       onClick={() => selectFilter(f.id)}
                     >
-                      {t(f.name)}
+                      {f.name}
                     </button>
                   ))}
                 </div>
@@ -444,9 +444,7 @@ function App() {
                               <Icon size={25} />
                             </span>
                             <span className="product-badge">
-                              {t(
-                                filters.find((f) => f.id === p.category)!.name,
-                              )}
+                              {domains.find((d) => d.id === p.category)?.name}
                             </span>
                           </div>
                           <span className="product-label">{p.label}</span>

@@ -8,11 +8,15 @@ const english = JSON.parse(
 const products = JSON.parse(
   readFileSync(new URL("../src/catalog.json", import.meta.url), "utf8"),
 );
+const domains = JSON.parse(
+  readFileSync(new URL("../src/domains.json", import.meta.url), "utf8"),
+);
+const domainIds = domains.map((domain) => domain.id);
 test("les vingt-et-une fiches sont complètes en français et en anglais", () => {
   assert.equal(products.length, 21);
   assert.equal(new Set(products.map((p) => p.id)).size, 21);
   for (const product of products) {
-    assert.ok(["cyber", "datacenter", "telecom"].includes(product.category));
+    assert.ok(domainIds.includes(product.category), product.id);
     assert.equal(product.url, undefined);
     for (const lang of ["fr", "en"]) {
       for (const field of [
@@ -70,4 +74,30 @@ test("la traduction anglaise couvre les textes de l’interface et des données 
       english[key] || identical.has(key),
       `Traduction manquante : ${key}`,
     );
+});
+test("chaque domaine est complet : textes, fiches, icône, couleurs et orientation", () => {
+  assert.equal(new Set(domainIds).size, domains.length);
+  const icons = readFileSync(new URL("../src/domains.ts", import.meta.url), "utf8");
+  const theme = readFileSync(new URL("../src/theme.css", import.meta.url), "utf8");
+  const options = JSON.parse(
+    readFileSync(new URL("../src/project-options.json", import.meta.url), "utf8"),
+  );
+  assert.deepEqual(
+    options.map((option) => option.id).sort(),
+    [...domainIds].sort(),
+  );
+  for (const domain of domains) {
+    for (const lang of ["fr", "en"]) {
+      const copy = domain[lang];
+      for (const field of ["name", "text", "action"])
+        assert.ok(copy[field].length > 3, `${domain.id} ${lang} ${field}`);
+      assert.ok(copy.items.length >= 3, `${domain.id} ${lang} items`);
+    }
+    assert.ok(
+      products.some((product) => product.category === domain.id),
+      `aucune fiche pour ${domain.id}`,
+    );
+    assert.match(icons, new RegExp(`\\b${domain.id}: \\w+`), `icône ${domain.id}`);
+    assert.match(theme, new RegExp(`\\.domain-${domain.id} \\{`), `couleurs ${domain.id}`);
+  }
 });
