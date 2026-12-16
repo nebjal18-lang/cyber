@@ -50,6 +50,7 @@ import {
 } from "./HomeSections";
 import { solutionIcon } from "./solutionIcons";
 import { getDomains, isDomainId } from "./domains";
+import { PartnerMentions } from "./partners";
 
 function validCategory() {
   const id = new URLSearchParams(location.search).get("categorie");
@@ -455,6 +456,10 @@ function App() {
                               <span key={t}>{t}</span>
                             ))}
                           </div>
+                          <PartnerMentions
+                            ids={p.partners}
+                            language={language}
+                          />
                           <a
                             className="detail-link"
                             href="#guide"

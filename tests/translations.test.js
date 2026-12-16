@@ -12,9 +12,9 @@ const domains = JSON.parse(
   readFileSync(new URL("../src/domains.json", import.meta.url), "utf8"),
 );
 const domainIds = domains.map((domain) => domain.id);
-test("les vingt-et-une fiches sont complètes en français et en anglais", () => {
-  assert.equal(products.length, 21);
-  assert.equal(new Set(products.map((p) => p.id)).size, 21);
+test("toutes les fiches sont complètes en français et en anglais", () => {
+  assert.ok(products.length > 0);
+  assert.equal(new Set(products.map((p) => p.id)).size, products.length);
   for (const product of products) {
     assert.ok(domainIds.includes(product.category), product.id);
     assert.equal(product.url, undefined);
@@ -99,5 +99,48 @@ test("chaque domaine est complet : textes, fiches, icône, couleurs et orientati
     );
     assert.match(icons, new RegExp(`\\b${domain.id}: \\w+`), `icône ${domain.id}`);
     assert.match(theme, new RegExp(`\\.domain-${domain.id} \\{`), `couleurs ${domain.id}`);
+  }
+});
+test("chaque fiche a son icône et l’orientation ne cite que des fiches existantes", () => {
+  const icons = readFileSync(
+    new URL("../src/solutionIcons.ts", import.meta.url),
+    "utf8",
+  );
+  for (const product of products)
+    assert.match(
+      icons,
+      new RegExp(`^\\s+"?${product.id}"?: \\w+,`, "m"),
+      `icône manquante : ${product.id}`,
+    );
+  const ids = new Set(products.map((product) => product.id));
+  const options = JSON.parse(
+    readFileSync(new URL("../src/project-options.json", import.meta.url), "utf8"),
+  );
+  for (const option of options)
+    for (const choice of option.choices) {
+      const product = products.find((p) => p.id === choice.solution);
+      assert.ok(product, `fiche inconnue : ${choice.solution}`);
+      assert.equal(product.category, option.id, choice.solution);
+      for (const related of choice.related)
+        assert.ok(ids.has(related), `fiche liée inconnue : ${related}`);
+    }
+});
+test("les partenaires cités par les fiches existent et sont complets", () => {
+  const partners = JSON.parse(
+    readFileSync(new URL("../src/partners.json", import.meta.url), "utf8"),
+  );
+  const ids = new Set(partners.map((partner) => partner.id));
+  assert.equal(ids.size, partners.length);
+  for (const partner of partners) {
+    assert.match(partner.url, /^https:\/\//, partner.id);
+    assert.ok(partner.name.length > 1, partner.id);
+    for (const lang of ["fr", "en"])
+      assert.ok(partner[lang].mention.length > 3, `${partner.id} ${lang}`);
+  }
+  for (const product of products) {
+    if (product.partners === undefined) continue;
+    assert.ok(Array.isArray(product.partners), product.id);
+    for (const id of product.partners)
+      assert.ok(ids.has(id), `partenaire inconnu ${id} sur ${product.id}`);
   }
 });

@@ -1,5 +1,17 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
+type Localized = { name: string };
+const catalog: { id: string; category: string }[] = JSON.parse(
+  readFileSync(new URL("../../src/catalog.json", import.meta.url), "utf8"),
+);
+const domains: { id: string; fr: Localized; en: Localized }[] = JSON.parse(
+  readFileSync(new URL("../../src/domains.json", import.meta.url), "utf8"),
+);
+const countIn = (domain: string) =>
+  catalog.filter((product) => product.category === domain).length;
+const firstIn = (domain: string) =>
+  catalog.find((product) => product.category === domain)!.id;
 test("catalogue, filtres, choix de solution et responsive", async ({
   page,
 }) => {
@@ -15,19 +27,21 @@ test("catalogue, filtres, choix de solution et responsive", async ({
   });
   await page.goto("/?categorie=cyber");
   await expect(page).toHaveURL(/\/solutions\?categorie=cyber/);
-  await expect(page.locator(".product")).toHaveCount(9);
+  await expect(page.locator(".product")).toHaveCount(countIn("cyber"));
   await page
     .getByRole("button", { name: "Toutes les solutions", exact: true })
     .click();
-  await expect(page.locator(".product")).toHaveCount(21);
+  await expect(page.locator(".product")).toHaveCount(catalog.length);
   await page.getByRole("button", { name: "Data centers", exact: true }).click();
-  await expect(page.locator(".product")).toHaveCount(6);
+  await expect(page.locator(".product")).toHaveCount(countIn("datacenter"));
   await expect(page).toHaveURL(/categorie=datacenter/);
   await page
     .getByRole("link", { name: "Étudier cette solution" })
     .first()
     .click();
-  await expect(page.locator("select[name=solution]")).toHaveValue("dc-design");
+  await expect(page.locator("select[name=solution]")).toHaveValue(
+    firstIn("datacenter"),
+  );
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -116,7 +130,7 @@ test("version anglaise complète, liens partageables et retour navigateur", asyn
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Practical answers",
   );
-  await expect(page.locator(".product")).toHaveCount(9);
+  await expect(page.locator(".product")).toHaveCount(countIn("cyber"));
   await expect(page).toHaveURL(/lang=en/);
   await page
     .locator(".product")
@@ -136,7 +150,7 @@ test("version anglaise complète, liens partageables et retour navigateur", asyn
   await page.goBack();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
-test("vingt-et-un guides détaillés et ressources disponibles dans les deux langues", async ({
+test("guides détaillés de chaque fiche et ressources disponibles dans les deux langues", async ({
   page,
 }) => {
   for (const lang of ["fr", "en"]) {
@@ -147,7 +161,7 @@ test("vingt-et-un guides détaillés et ressources disponibles dans les deux lan
       .evaluateAll((options) =>
         options.map((o) => (o as HTMLOptionElement).value).filter(Boolean),
       );
-    expect(values).toHaveLength(21);
+    expect(values).toHaveLength(catalog.length);
     for (const id of values) {
       await picker.selectOption(id);
       await expect(page.locator(".guide-body h4")).toHaveCount(5);
@@ -160,7 +174,7 @@ test("vingt-et-un guides détaillés et ressources disponibles dans les deux lan
         (await page.locator(".guide-body").innerText()).length,
       ).toBeGreaterThan(1000);
     }
-    await expect(page.locator("tbody tr")).toHaveCount(21);
+    await expect(page.locator("tbody tr")).toHaveCount(catalog.length);
     await page.goto(`/ressources?lang=${lang}`);
     await expect(page.locator(".glossary dt")).toHaveCount(15);
   }
@@ -293,24 +307,17 @@ test("identité ALYAD, présentation institutionnelle et contacts dans les deux 
   }
 });
 
-test("trois domaines, offres génériques et demandes préremplies", async ({
+test("chaque domaine, offres génériques et demandes préremplies", async ({
   page,
 }) => {
   for (const language of ["fr", "en"]) {
     await page.goto(`/solutions?lang=${language}#solutions`);
-    const groups = [
-      {
-        label: language === "en" ? "Cybersecurity" : "Cybersécurité",
-        count: 9,
-        id: "cyber",
-      },
-      { label: "Data centers", count: 6, id: "datacenter" },
-      {
-        label: language === "en" ? "Telecommunications" : "Télécommunications",
-        count: 6,
-        id: "telecom",
-      },
-    ];
+    const groups = domains.map((domain) => ({
+      label: domain[language as "fr" | "en"].name,
+      count: countIn(domain.id),
+      id: domain.id,
+    }));
+    const lastFirst = firstIn(groups[groups.length - 1].id);
     for (const group of groups) {
       await page
         .locator(".filters")
@@ -320,9 +327,9 @@ test("trois domaines, offres génériques et demandes préremplies", async ({
       await expect(page).toHaveURL(new RegExp(`categorie=${group.id}`));
     }
     await page.locator(".product .detail-link").first().click();
-    await expect(page.locator("#guide-select")).toHaveValue("lan-wifi");
+    await expect(page.locator("#guide-select")).toHaveValue(lastFirst);
     await page.locator(".guide-summary .button").click();
-    await expect(page.locator("select[name=solution]")).toHaveValue("lan-wifi");
+    await expect(page.locator("select[name=solution]")).toHaveValue(lastFirst);
     await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
     expect(await page.locator("body").innerText()).not.toMatch(
       new RegExp(["ten", "able"].join("") + "|" + ["nes", "sus"].join(""), "i"),

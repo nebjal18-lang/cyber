@@ -1988,3 +1988,39 @@ footer {
   margin: 0;
   max-width: 750px;
 }
+
+.partner-mentions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.partner-mentions a {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--domain-border, #c7d5e9);
+  border-radius: 999px;
+  color: var(--domain, #09263b);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.partner-mentions a:hover,
+.partner-mentions a:focus-visible {
+  background: var(--domain-soft, #f5f8fb);
+}
+.guide-summary .partner-mentions {
+  display: flex;
+  gap: 8px;
+  margin: -15px 0 30px;
+}
+.guide-summary .partner-mentions a {
+  color: #deedf6;
+  border-color: #5f8399;
+}
+.guide-summary .partner-mentions a:hover,
+.guide-summary .partner-mentions a:focus-visible {
+  background: #ffffff1a;
+}

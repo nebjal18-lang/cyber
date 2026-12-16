@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check, BookOpen, ArrowRight } from "lucide-react";
 import type { Product } from "./catalog";
 import type { Language } from "./i18n";
+import { PartnerMentions } from "./partners";
 
 type Props = {
   language: Language;
@@ -106,6 +107,7 @@ export function SolutionGuide({
                 </li>
               ))}
             </ul>
+            <PartnerMentions ids={p.partners} language={language} />
             <a
               className="button"
               href="#contact"
