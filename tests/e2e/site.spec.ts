@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-type Localized = { name: string };
+type Localized = { name: string; headline: string; action: string };
 const catalog: { id: string; category: string }[] = JSON.parse(
   readFileSync(new URL("../../src/catalog.json", import.meta.url), "utf8"),
 );
@@ -136,7 +136,7 @@ test("version anglaise complète, liens partageables et retour navigateur", asyn
   await page.goto("/?categorie=cyber&fiche=cloud-security#solutions");
   await page.getByRole("button", { name: "EN English" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page).toHaveTitle(/Cybersecurity, data centers/);
+  await expect(page).toHaveTitle(/Cybersecurity: our solutions \| ALYAD-DEVELOPPEMENT/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Practical answers",
   );
@@ -369,20 +369,102 @@ test("logo chargé, animation de lecture et préférence de mouvement réduit", 
     "1",
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".hero-media")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".hero-media").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
   const running = await page.evaluate(
     () =>
       document.getAnimations().filter((a) => a.playState === "running").length,
   );
   expect(running).toBe(0);
-  await expect(page.locator(".catalogue-panel")).toHaveCount(0);
+  await expect(page.locator(".domain-tiles")).toHaveCount(0);
   await page.goto("/solutions");
-  await expect(page.locator(".catalogue-panel")).toHaveAttribute("open", "");
-  await page.locator(".catalogue-panel > summary").click();
-  await expect(page.locator(".catalogue-panel")).not.toHaveAttribute(
-    "open",
-    "",
+  await expect(page.locator(".product")).toHaveCount(catalog.length);
+});
+
+test("diaporama des secteurs sur l’accueil", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: "Nos secteurs d’activité" });
+  const cards = carousel.locator(".hero-sector-card");
+  await expect(cards).toHaveCount(domains.length);
+  await expect(carousel.locator(".hero-sector-card:visible")).toHaveCount(1);
+  await expect(
+    carousel.getByRole("button", { name: "Mettre en pause le défilement" }),
+  ).toHaveCount(0);
+  await carousel.getByRole("button", { name: "Secteur suivant" }).click();
+  await expect(cards.nth(1)).toBeVisible();
+  await expect(cards.nth(1)).toContainText(domains[1].fr.headline);
+  const last = domains[domains.length - 1];
+  await carousel.getByRole("button", { name: last.fr.name, exact: true }).click();
+  await expect(
+    carousel.getByRole("button", { name: last.fr.name, exact: true }),
+  ).toHaveAttribute("aria-current", "true");
+  await expect(
+    carousel.getByRole("link", { name: last.fr.action }),
+  ).toHaveAttribute("href", new RegExp(`categorie=${last.id}`));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  const pause = carousel.getByRole("button", {
+    name: "Mettre en pause le défilement",
+  });
+  await pause.click();
+  await expect(
+    carousel.getByRole("button", { name: "Reprendre le défilement" }),
+  ).toBeVisible();
+});
+
+test("recherche dans les solutions", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/solutions");
+  const search = page.getByRole("searchbox", { name: "Rechercher une solution" });
+  await search.fill("scanner");
+  await expect(page.locator(".product h3", { hasText: "Imagerie médicale" })).toBeVisible();
+  await search.fill("pompage solaire");
+  await expect(page.locator(".product")).not.toHaveCount(0);
+  await expect(page.locator(".product").first()).toContainText(/pompage|solaire/i);
+  await search.fill("zzzz");
+  await expect(page.locator(".product")).toHaveCount(0);
+  await page.getByRole("button", { name: "Voir toutes les solutions" }).click();
+  await expect(page.locator(".product")).toHaveCount(catalog.length);
+  await expect(search).toHaveValue("");
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("référencement : titre, canonique, langues, Open Graph et données structurées", async ({
+  page,
+}) => {
+  const site = "https://www.alyad-development.com";
+  const water = domains.find((domain) => domain.id === "water")!;
+  await page.goto("/solutions?categorie=water");
+  await expect(page).toHaveTitle(new RegExp(water.fr.name));
+  await expect(page.locator("head title")).toHaveCount(1);
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+    "href",
+    `${site}/solutions?categorie=water`,
   );
+  await expect(page.locator("link[hreflang=en]")).toHaveAttribute(
+    "href",
+    `${site}/solutions?categorie=water&lang=en`,
+  );
+  await expect(page.locator("meta[property=\"og:image\"]")).toHaveAttribute(
+    "content",
+    `${site}/images/og-alyad.jpg`,
+  );
+  const list = JSON.parse(
+    (await page.locator("#page-structured-data").textContent())!,
+  );
+  expect(list["@type"]).toBe("ItemList");
+  expect(list.numberOfItems).toBe(countIn("water"));
+  await page.getByRole("button", { name: "EN English" }).click();
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+    "href",
+    `${site}/solutions?categorie=water&lang=en`,
+  );
+  await expect(page).toHaveTitle(new RegExp(water.en.name));
+  await expect(page.locator("head title")).toHaveCount(1);
 });
 
 test("orientation interactive, conservation des notes et cadrage transmis", async ({
