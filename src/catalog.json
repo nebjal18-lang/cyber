@@ -935,6 +935,7 @@
   {
     "id": "water-pumping",
     "category": "water",
+    "image": "/images/solutions/water-pumping.webp",
     "fr": {
       "label": "Une eau disponible, même loin du réseau",
       "text": "Remplacez le diesel ou la pompe manuelle par un pompage solaire dimensionné pour votre forage et vos besoins.",
@@ -979,6 +980,7 @@
   {
     "id": "water-treatment",
     "category": "water",
+    "image": "/images/solutions/water-treatment.webp",
     "fr": {
       "label": "Une eau sûre à la sortie du robinet",
       "text": "Traitez une eau de forage, de surface, saumâtre ou de mer avec des unités adaptées à votre volume.",
@@ -1023,6 +1025,7 @@
   {
     "id": "water-losses",
     "category": "water",
+    "image": "/images/solutions/water-losses.webp",
     "fr": {
       "label": "Retrouver l’eau produite mais non facturée",
       "text": "Localisez les fuites et les pertes commerciales grâce à la sectorisation, aux capteurs et à l’analyse des données.",
@@ -1067,6 +1070,7 @@
   {
     "id": "water-metering",
     "category": "water",
+    "image": "/images/solutions/water-metering.webp",
     "fr": {
       "label": "Mesurer juste, facturer juste",
       "text": "Modernisez le comptage avec la télérelève et, si besoin, le prépaiement par paiement mobile.",
@@ -1111,6 +1115,7 @@
   {
     "id": "wastewater",
     "category": "water",
+    "image": "/images/solutions/wastewater.webp",
     "fr": {
       "label": "Traiter pour protéger et réutiliser",
       "text": "Traitez les eaux usées sur site et réutilisez-les pour l’irrigation ou les usages techniques.",
@@ -1155,6 +1160,7 @@
   {
     "id": "water-irrigation",
     "category": "water",
+    "image": "/images/solutions/water-irrigation.webp",
     "fr": {
       "label": "Produire plus avec moins d’eau",
       "text": "Passez au goutte-à-goutte et au pilotage de l’irrigation pour économiser l’eau et augmenter les rendements.",

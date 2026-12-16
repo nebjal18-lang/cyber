@@ -2635,3 +2635,14 @@ footer {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+/* Photo en tête de fiche (champ « image » de catalog.json) */
+.product-image {
+  display: block;
+  width: calc(100% + 44px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: -24px -22px 20px;
+  background: var(--domain-soft);
+}
