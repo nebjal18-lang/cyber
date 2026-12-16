@@ -127,6 +127,14 @@ test("chaque page et chaque domaine a sa page pré-rendue servie par Vercel", ()
   );
   assert.ok(lastDomain < firstGeneral);
 });
+test("les photos des fiches existent", () => {
+  for (const product of products)
+    if (product.image)
+      assert.ok(
+        existsSync(new URL(`../public${product.image}`, import.meta.url)),
+        `photo absente : ${product.image}`,
+      );
+});
 test("chaque fiche a son icône et l’orientation ne cite que des fiches existantes", () => {
   const icons = readFileSync(
     new URL("../src/solutionIcons.ts", import.meta.url),

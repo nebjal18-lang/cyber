@@ -16,9 +16,10 @@ const SLIDE_DELAY = 7000;
 
 /**
  * Accueil : une diapositive par domaine d’activité (photo, titre, texte,
- * points clés, lien vers ses solutions). Le défilement automatique s’arrête
- * au survol, au focus, avec le bouton pause et si l’utilisateur a demandé
- * moins d’animations.
+ * points clés, lien vers ses solutions). Les diapositives basculent
+ * automatiquement ; le défilement s’arrête avec le bouton pause, au survol
+ * de la carte et quand le focus clavier y est. Si l’utilisateur demande
+ * moins d’animations, le changement se fait sans fondu ni barre animée.
  */
 export function HeroSectors({ language }: { language: Language }) {
   const t = translator(language);
@@ -26,10 +27,9 @@ export function HeroSectors({ language }: { language: Language }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
-  // Vrai au premier rendu (serveur et hydratation) : pas de défilement
-  // avant de connaître la préférence de l’utilisateur.
+  // Vrai au premier rendu (serveur et hydratation), puis lu dans le navigateur.
   const [reduced, setReduced] = useState(true);
-  const running = !paused && !held && !reduced;
+  const running = !paused && !held;
   const current = domains[index];
 
   useEffect(() => {
@@ -52,15 +52,7 @@ export function HeroSectors({ language }: { language: Language }) {
     setIndex((next + domains.length) % domains.length);
 
   return (
-    <section
-      className={`hero domain-${current.id}`}
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
-      }}
-    >
+    <section className={`hero domain-${current.id}`}>
       <div className="hero-slides" aria-hidden="true">
         {domains.map((domain, i) => (
           <div
@@ -119,6 +111,13 @@ export function HeroSectors({ language }: { language: Language }) {
         role="region"
         aria-roledescription={t("carrousel")}
         aria-label={t("Nos secteurs d’activité")}
+        onMouseEnter={() => setHeld(true)}
+        onMouseLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setHeld(false);
+        }}
       >
         <div
           className="hero-sector-stack"
@@ -201,26 +200,24 @@ export function HeroSectors({ language }: { language: Language }) {
           >
             <ChevronRight size={18} aria-hidden="true" />
           </button>
-          {!reduced && (
-            <button
-              type="button"
-              className="hero-sector-arrow"
-              aria-label={
-                paused
-                  ? t("Reprendre le défilement")
-                  : t("Mettre en pause le défilement")
-              }
-              onClick={() => setPaused((value) => !value)}
-            >
-              {paused ? (
-                <Play size={16} aria-hidden="true" />
-              ) : (
-                <Pause size={16} aria-hidden="true" />
-              )}
-            </button>
-          )}
+          <button
+            type="button"
+            className="hero-sector-arrow"
+            aria-label={
+              paused
+                ? t("Reprendre le défilement")
+                : t("Mettre en pause le défilement")
+            }
+            onClick={() => setPaused((value) => !value)}
+          >
+            {paused ? (
+              <Play size={16} aria-hidden="true" />
+            ) : (
+              <Pause size={16} aria-hidden="true" />
+            )}
+          </button>
         </div>
-        {running && (
+        {running && !reduced && (
           <span
             key={index}
             className="hero-sector-progress"

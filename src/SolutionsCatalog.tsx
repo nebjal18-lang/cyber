@@ -171,7 +171,21 @@ export function SolutionsCatalog({
           {visible.map((p) => {
             const Icon = solutionIcon(p.id);
             return (
-              <article className={`product domain-${p.category}`} key={p.id}>
+              <article
+                className={`product domain-${p.category}${p.image ? " has-image" : ""}`}
+                key={p.id}
+              >
+                {p.image && (
+                  <img
+                    className="product-image"
+                    src={p.image}
+                    alt=""
+                    width="720"
+                    height="405"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
                 <div className="product-top">
                   <span className="product-icon">
                     <Icon size={25} />

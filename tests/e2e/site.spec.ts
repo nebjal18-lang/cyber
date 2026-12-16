@@ -384,18 +384,30 @@ test("logo chargé, animation de lecture et préférence de mouvement réduit", 
 });
 
 test("diaporama des secteurs sur l’accueil", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
   await page.goto("/");
   const carousel = page.getByRole("region", { name: "Nos secteurs d’activité" });
   const cards = carousel.locator(".hero-sector-card");
   await expect(cards).toHaveCount(domains.length);
   await expect(carousel.locator(".hero-sector-card:visible")).toHaveCount(1);
-  await expect(
-    carousel.getByRole("button", { name: "Mettre en pause le défilement" }),
-  ).toHaveCount(0);
-  await carousel.getByRole("button", { name: "Secteur suivant" }).click();
+  // Bascule automatique, y compris si l’utilisateur demande moins d’animations.
+  await page.clock.fastForward(7100);
   await expect(cards.nth(1)).toBeVisible();
-  await expect(cards.nth(1)).toContainText(domains[1].fr.headline);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.fastForward(7100);
+  await expect(cards.nth(2)).toBeVisible();
+  await carousel
+    .getByRole("button", { name: "Mettre en pause le défilement" })
+    .click();
+  await expect(
+    carousel.getByRole("button", { name: "Reprendre le défilement" }),
+  ).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.clock.fastForward(20000);
+  await expect(cards.nth(2)).toBeVisible();
+  await carousel.getByRole("button", { name: "Secteur suivant" }).click();
+  await expect(cards.nth(3)).toBeVisible();
+  await expect(cards.nth(3)).toContainText(domains[3].fr.headline);
   const last = domains[domains.length - 1];
   await carousel.getByRole("button", { name: last.fr.name, exact: true }).click();
   await expect(
@@ -404,15 +416,6 @@ test("diaporama des secteurs sur l’accueil", async ({ page }) => {
   await expect(
     carousel.getByRole("link", { name: last.fr.action }),
   ).toHaveAttribute("href", new RegExp(`categorie=${last.id}`));
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.reload();
-  const pause = carousel.getByRole("button", {
-    name: "Mettre en pause le défilement",
-  });
-  await pause.click();
-  await expect(
-    carousel.getByRole("button", { name: "Reprendre le défilement" }),
-  ).toBeVisible();
 });
 
 test("recherche dans les solutions", async ({ page }) => {
