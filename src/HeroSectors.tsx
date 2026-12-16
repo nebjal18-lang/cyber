@@ -231,7 +231,7 @@ export function HeroSectors({ language }: { language: Language }) {
       </div>
       {current.image && (
         <span className="visual-caption">
-          {t("Illustration d’architecture")}
+          {current.credit ?? t("Illustration d’architecture")}
         </span>
       )}
       <a

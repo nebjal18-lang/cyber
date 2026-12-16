@@ -85,7 +85,7 @@
   },
   {
     "id": "water",
-    "image": null,
+    "image": "/images/sector-water.webp",
     "fr": {
       "name": "Eau et assainissement",
       "text": "Sécuriser l’accès à l’eau, réduire les pertes et valoriser chaque mètre cube, des villages aux réseaux urbains.",
@@ -96,7 +96,8 @@
       ],
       "action": "Explorer les solutions eau",
       "headline": "Une eau disponible, potable et mieux gérée.",
-      "imageAlt": ""
+      "imageAlt": "Pompe à main d’un forage dans un village rural",
+      "credit": "Photo : Andrew Itaga, Unsplash"
     },
     "en": {
       "name": "Water & sanitation",
@@ -108,12 +109,13 @@
       ],
       "action": "Explore water solutions",
       "headline": "Water that is available, safe and better managed.",
-      "imageAlt": ""
+      "imageAlt": "Borehole hand pump in a rural village",
+      "credit": "Photo: Andrew Itaga, Unsplash"
     }
   },
   {
     "id": "health",
-    "image": null,
+    "image": "/images/sector-health.webp",
     "fr": {
       "name": "Santé",
       "text": "Équiper, connecter et maintenir les établissements de santé avec des solutions adaptées à leurs contraintes.",
@@ -124,7 +126,8 @@
       ],
       "action": "Explorer les solutions santé",
       "headline": "Des établissements de santé équipés et fiables.",
-      "imageAlt": ""
+      "imageAlt": "Scanner dans une salle d’imagerie médicale",
+      "credit": "Photo : Pexels"
     },
     "en": {
       "name": "Healthcare",
@@ -136,7 +139,8 @@
       ],
       "action": "Explore healthcare solutions",
       "headline": "Healthcare facilities that are equipped and reliable.",
-      "imageAlt": ""
+      "imageAlt": "CT scanner in a medical imaging room",
+      "credit": "Photo: Pexels"
     }
   }
 ]

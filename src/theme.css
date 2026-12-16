@@ -440,16 +440,16 @@ nav a:focus-visible:after {
 .domain-water .expertise-image {
   background-image:
     linear-gradient(0deg, #061f34dd, transparent 85%),
-    radial-gradient(circle at 78% 22%, #5fc3e8 0 14%, transparent 45%),
-    linear-gradient(135deg, #0b6e99, #063a52);
-  background-size: auto;
+    url("/images/sector-water.webp");
+  background-size: cover;
+  background-position: 50% 40%;
 }
 .domain-health .expertise-image {
   background-image:
     linear-gradient(0deg, #061f34dd, transparent 85%),
-    radial-gradient(circle at 78% 22%, #e88a9e 0 14%, transparent 45%),
-    linear-gradient(135deg, #a3324a, #4d1424);
-  background-size: auto;
+    url("/images/sector-health.webp");
+  background-size: cover;
+  background-position: 50% 55%;
 }
 .domain-telecom .expertise-image {
   background-image:

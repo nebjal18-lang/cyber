@@ -30,6 +30,8 @@ export type Domain = {
   /** Photo du secteur (public/images), ou null : dégradé de couleur. */
   image: string | null;
   imageAlt: string;
+  /** Crédit d’une vraie photo ; absent pour les illustrations. */
+  credit?: string;
   icon: LucideIcon;
 };
 

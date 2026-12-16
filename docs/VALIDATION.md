@@ -76,4 +76,4 @@ Accueil : diaporama des 5 secteurs (photo, titre, texte, points clés, lien vers
 
 Vérifications : build TypeScript/Vite et pré-rendu réussis (18 pages, `sitemap.xml`, `robots.txt`), 17 tests Node réussis, 42 scénarios navigateur réussis (desktop et mobile), dont le diaporama, la recherche avec axe et les balises de référencement. Hydratation des 18 pages pré-rendues contrôlée sur le build de production servi localement, sans erreur ni avertissement. Les réécritures de `vercel.json` (conditions sur `categorie` et `lang`) n’ont pas pu être testées hors de Vercel : à vérifier sur l’aperçu Vercel avant la mise en production.
 
-Les photos des secteurs cybersécurité, data centers et télécommunications sont découpées dans les visuels existants. Eau et santé gardent un dégradé de couleur en attendant des photos validées. Aucun déploiement n’a été effectué.
+Les photos des secteurs cybersécurité, data centers et télécommunications sont découpées dans les visuels existants. Eau et santé utilisent deux photos libres validées par le propriétaire, créditées sur l’accueil et listées dans [CREDITS-PHOTOS.md](CREDITS-PHOTOS.md). Aucun déploiement n’a été effectué.

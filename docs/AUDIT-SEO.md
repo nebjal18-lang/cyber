@@ -28,7 +28,7 @@ Site analysé : `https://www.alyad-development.com` (version en ligne après la 
 
 1. Après déploiement : déclarer le site et `sitemap.xml` dans Google Search Console et Bing Webmaster Tools, puis demander l’indexation.
 2. Créer ou compléter la fiche Google Business Profile (adresse de Ngor Virage, téléphone, catégories, photos).
-3. Remplacer les dégradés des domaines eau et santé par de vraies photos (texte alternatif déjà prévu).
+3. Remplacer à terme les photos libres de l’eau et de la santé par des photos de réalisations au Sénégal (voir [CREDITS-PHOTOS.md](CREDITS-PHOTOS.md)).
 4. Envisager des adresses par domaine (`/solutions/eau`, `/solutions/sante`) plutôt que des paramètres : plus lisibles pour les moteurs et les visiteurs. Changement d’URL à planifier avec des redirections.
 5. Contenu éditorial : études de cas, articles (par exemple pompage solaire, maintenance biomédicale) et liens entrants depuis les partenaires.
 6. Poids : le JavaScript principal fait 444 ko (133 ko compressé). Un découpage par page réduirait le temps de chargement mobile.
