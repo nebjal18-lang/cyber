@@ -19,8 +19,6 @@ import {
   Mail,
   ChevronDown,
   Phone,
-  Server,
-  Radio,
 } from "lucide-react";
 import { company } from "./config";
 import { getProducts } from "./catalog";
@@ -51,17 +49,12 @@ import {
   MethodSteps,
 } from "./HomeSections";
 import { solutionIcon } from "./solutionIcons";
+import { getDomains, isDomainId } from "./domains";
+import { PartnerMentions, PartnersSection } from "./partners";
 
-const icons = { cyber: ShieldCheck, datacenter: Server, telecom: Radio };
-const filters = [
-  { id: "toutes", name: "Toutes les solutions" },
-  { id: "cyber", name: "Cybersécurité" },
-  { id: "datacenter", name: "Data centers" },
-  { id: "telecom", name: "Télécommunications" },
-];
 function validCategory() {
   const id = new URLSearchParams(location.search).get("categorie");
-  return filters.some((f) => f.id === id) ? id! : "toutes";
+  return isDomainId(id) ? id : "toutes";
 }
 function App() {
   useOrganizedMotion();
@@ -71,6 +64,11 @@ function App() {
   const link = (path: string, anchor = "") =>
     localLink(path, language, {}, anchor);
   const products = getProducts(language);
+  const domains = getDomains(language);
+  const filters = [
+    { id: "toutes", name: t("Toutes les solutions") },
+    ...domains,
+  ];
   const [guide, setGuide] = useState(
     new URLSearchParams(location.search).get("fiche") || "",
   );
@@ -308,7 +306,7 @@ function App() {
               />
               <div className="hero-copy">
                 <span className="location-tag">
-                  {t("Cybersécurité. Data centers. Télécommunications.")}
+                  {t("Cybersécurité. Infrastructures. Eau. Santé.")}
                 </span>
                 <h1>
                   <span>{t("L’infrastructure")}</span>{" "}
@@ -356,8 +354,8 @@ function App() {
               className="solution-ribbon service-ribbon"
               aria-label={t("Nos domaines")}
             >
-              {filters.slice(1).map((f) => {
-                const Icon = icons[f.id as keyof typeof icons];
+              {domains.map((f) => {
+                const Icon = f.icon;
                 return (
                   <a
                     key={f.id}
@@ -370,13 +368,14 @@ function App() {
                     )}
                   >
                     <Icon size={22} aria-hidden="true" />
-                    {t(f.name)}
+                    {f.name}
                     <ArrowUpRight size={16} />
                   </a>
                 );
               })}
             </div>
             <MultiExpertise language={language} />
+            <PartnersSection language={language} />
           </>
         )}
         {page === "solutions" && (
@@ -404,7 +403,10 @@ function App() {
               >
                 <summary>
                   <span>
-                    {t("Explorer les 21 solutions")}
+                    {t("Explorer les {count} solutions").replace(
+                      "{count}",
+                      String(products.length),
+                    )}
                     <small>
                       {t(
                         "Des offres détaillées, organisées selon vos besoins.",
@@ -425,7 +427,7 @@ function App() {
                       aria-pressed={filter === f.id}
                       onClick={() => selectFilter(f.id)}
                     >
-                      {t(f.name)}
+                      {f.name}
                     </button>
                   ))}
                 </div>
@@ -444,9 +446,7 @@ function App() {
                               <Icon size={25} />
                             </span>
                             <span className="product-badge">
-                              {t(
-                                filters.find((f) => f.id === p.category)!.name,
-                              )}
+                              {domains.find((d) => d.id === p.category)?.name}
                             </span>
                           </div>
                           <span className="product-label">{p.label}</span>
@@ -457,6 +457,10 @@ function App() {
                               <span key={t}>{t}</span>
                             ))}
                           </div>
+                          <PartnerMentions
+                            ids={p.partners}
+                            language={language}
+                          />
                           <a
                             className="detail-link"
                             href="#guide"
@@ -612,7 +616,7 @@ function App() {
                 {[
                   {
                     q: "Par quel projet commencer ?",
-                    a: "Commençons par vos priorités : sécuriser vos actifs, fiabiliser vos infrastructures ou mieux connecter vos équipes. Un échange permet de préciser le périmètre, les dépendances et les étapes adaptées à votre budget.",
+                    a: "Commençons par vos priorités : sécuriser vos actifs, fiabiliser vos infrastructures, mieux connecter vos équipes, sécuriser votre eau ou équiper vos établissements de santé. Un échange permet de préciser le périmètre, les dépendances et les étapes adaptées à votre budget.",
                   },
                   {
                     q: "Quel budget faut-il prévoir ?",
@@ -625,6 +629,14 @@ function App() {
                   {
                     q: "Un scan peut-il perturber mon activité ?",
                     a: "Un scan doit être préparé : autorisation, périmètre, fenêtre d’intervention et paramètres adaptés. Les environnements industriels nécessitent des précautions particulières. Aucune intervention n’est lancée sans cadrage préalable.",
+                  },
+                  {
+                    q: "Avec quels partenaires travaillez-vous ?",
+                    a: "En cybersécurité, nous travaillons avec Tenable, éditeur de solutions de gestion des expositions, et avec Cyberhorse, prestataire de services de sécurité managés. Le service SOC est opéré par notre partenaire. Pour l’eau, la santé et les infrastructures, les équipements sont choisis après étude, auprès de fabricants et de distributeurs adaptés à votre projet.",
+                  },
+                  {
+                    q: "Pouvez-vous fournir des équipements médicaux ?",
+                    a: "Nous cadrons le besoin, préparons le site et coordonnons le projet en lien avec des fabricants et des distributeurs agréés. Les équipements à rayonnements ionisants et les dispositifs médicaux sont soumis à des autorisations réglementaires, précisées dans le devis avant tout engagement.",
                   },
                   {
                     q: "Comment sont définies les conditions de votre projet ?",
@@ -863,7 +875,7 @@ function App() {
         </div>
         <p className="trademark">
           {t(
-            "Cybersécurité, data centers et télécommunications. Des solutions adaptées à votre activité, portées par ALYAD-DEVELOPPEMENT.",
+            "Cybersécurité, data centers, télécommunications, eau et santé. Des solutions adaptées à votre activité, portées par ALYAD-DEVELOPPEMENT.",
           )}{" "}
         </p>
       </footer>

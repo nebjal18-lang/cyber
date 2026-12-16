@@ -1,0 +1,28 @@
+[
+  {
+    "id": "tenable",
+    "name": "Tenable",
+    "url": "https://www.tenable.com/",
+    "fr": {
+      "mention": "Avec notre partenaire Tenable",
+      "description": "Éditeur de solutions de gestion des expositions : vulnérabilités, cloud, identités, applications web et environnements industriels."
+    },
+    "en": {
+      "mention": "With our partner Tenable",
+      "description": "Exposure management software vendor covering vulnerabilities, cloud, identities, web applications and industrial environments."
+    }
+  },
+  {
+    "id": "cyberhorse",
+    "name": "Cyberhorse",
+    "url": "https://cyberhorse.io/",
+    "fr": {
+      "mention": "Avec notre partenaire Cyberhorse",
+      "description": "Prestataire de services de cybersécurité : SOC et SIEM managés, détection et réponse aux incidents, tests d’intrusion. Le service SOC est opéré par notre partenaire."
+    },
+    "en": {
+      "mention": "With our partner Cyberhorse",
+      "description": "Cybersecurity services provider: managed SOC and SIEM, detection and incident response, penetration testing. The SOC service is operated by our partner."
+    }
+  }
+]

@@ -20,8 +20,8 @@ export function updateMetadata(language: Language, page: SitePage = "home") {
   document.documentElement.lang = language;
   const en = language === "en";
   document.title = en
-    ? `${company.name} | Cybersecurity, data centers & telecoms`
-    : `${company.name} | Cybersécurité, data centers & télécoms`;
+    ? `${company.name} | Cybersecurity, data centers, telecoms, water & healthcare`
+    : `${company.name} | Cybersécurité, data centers, télécoms, eau & santé`;
   const pageName = {
     home: { fr: "", en: "" },
     solutions: { fr: "Nos solutions", en: "Our solutions" },
@@ -30,8 +30,8 @@ export function updateMetadata(language: Language, page: SitePage = "home") {
   }[page][language];
   if (pageName) document.title = pageName + " — " + document.title;
   const description = en
-    ? "ALYAD-DEVELOPPEMENT in Dakar: cybersecurity, data center infrastructure and telecommunications for your business."
-    : "ALYAD-DEVELOPPEMENT à Dakar : cybersécurité, infrastructures data center et télécommunications au Sénégal.";
+    ? "ALYAD-DEVELOPPEMENT in Dakar: cybersecurity, data center infrastructure, telecommunications, water and healthcare solutions for your business."
+    : "ALYAD-DEVELOPPEMENT à Dakar : cybersécurité, infrastructures data center, télécommunications, eau et santé au Sénégal.";
   document
     .querySelector('meta[name="description"]')
     ?.setAttribute("content", description);

@@ -4,9 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  ShieldCheck,
-  Server,
-  Radio,
   RefreshCw,
 } from "lucide-react";
 import options from "./project-options.json";
@@ -14,6 +11,7 @@ import { getProducts } from "./catalog";
 import type { Language } from "./i18n";
 import { localLink } from "./routing";
 import { solutionIcon } from "./solutionIcons";
+import { getDomains } from "./domains";
 export type ProjectBrief = { solutionId: string; summary: string };
 export function ProjectPlanner({
   language,
@@ -99,7 +97,7 @@ export function ProjectPlanner({
       heading.current?.focus({ preventScroll: true }),
     );
   };
-  const icons = { cyber: ShieldCheck, datacenter: Server, telecom: Radio };
+  const domains = getDomains(language);
   const recommendations = selectedNeed
     ? [selectedNeed.solution, ...selectedNeed.related]
         .map((id) => products.find((product) => product.id === id)!)
@@ -150,7 +148,7 @@ export function ProjectPlanner({
           <fieldset className="planner-options">
             <legend className="sr-only">{texts.questions[0]}</legend>
             {options.map((item) => {
-              const Icon = icons[item.id as keyof typeof icons];
+              const Icon = domains.find((d) => d.id === item.id)!.icon;
               return (
                 <label
                   key={item.id}

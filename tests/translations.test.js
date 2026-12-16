@@ -8,11 +8,15 @@ const english = JSON.parse(
 const products = JSON.parse(
   readFileSync(new URL("../src/catalog.json", import.meta.url), "utf8"),
 );
-test("les vingt-et-une fiches sont complètes en français et en anglais", () => {
-  assert.equal(products.length, 21);
-  assert.equal(new Set(products.map((p) => p.id)).size, 21);
+const domains = JSON.parse(
+  readFileSync(new URL("../src/domains.json", import.meta.url), "utf8"),
+);
+const domainIds = domains.map((domain) => domain.id);
+test("toutes les fiches sont complètes en français et en anglais", () => {
+  assert.ok(products.length > 0);
+  assert.equal(new Set(products.map((p) => p.id)).size, products.length);
   for (const product of products) {
-    assert.ok(["cyber", "datacenter", "telecom"].includes(product.category));
+    assert.ok(domainIds.includes(product.category), product.id);
     assert.equal(product.url, undefined);
     for (const lang of ["fr", "en"]) {
       for (const field of [
@@ -70,4 +74,77 @@ test("la traduction anglaise couvre les textes de l’interface et des données 
       english[key] || identical.has(key),
       `Traduction manquante : ${key}`,
     );
+});
+test("chaque domaine est complet : textes, fiches, icône, couleurs et orientation", () => {
+  assert.equal(new Set(domainIds).size, domains.length);
+  const icons = readFileSync(new URL("../src/domains.ts", import.meta.url), "utf8");
+  const theme = readFileSync(new URL("../src/theme.css", import.meta.url), "utf8");
+  const options = JSON.parse(
+    readFileSync(new URL("../src/project-options.json", import.meta.url), "utf8"),
+  );
+  assert.deepEqual(
+    options.map((option) => option.id).sort(),
+    [...domainIds].sort(),
+  );
+  for (const domain of domains) {
+    for (const lang of ["fr", "en"]) {
+      const copy = domain[lang];
+      for (const field of ["name", "text", "action"])
+        assert.ok(copy[field].length > 3, `${domain.id} ${lang} ${field}`);
+      assert.ok(copy.items.length >= 3, `${domain.id} ${lang} items`);
+    }
+    assert.ok(
+      products.some((product) => product.category === domain.id),
+      `aucune fiche pour ${domain.id}`,
+    );
+    assert.match(icons, new RegExp(`\\b${domain.id}: \\w+`), `icône ${domain.id}`);
+    assert.match(theme, new RegExp(`\\.domain-${domain.id} \\{`), `couleurs ${domain.id}`);
+  }
+});
+test("chaque fiche a son icône et l’orientation ne cite que des fiches existantes", () => {
+  const icons = readFileSync(
+    new URL("../src/solutionIcons.ts", import.meta.url),
+    "utf8",
+  );
+  for (const product of products)
+    assert.match(
+      icons,
+      new RegExp(`^\\s+"?${product.id}"?: \\w+,`, "m"),
+      `icône manquante : ${product.id}`,
+    );
+  const ids = new Set(products.map((product) => product.id));
+  const options = JSON.parse(
+    readFileSync(new URL("../src/project-options.json", import.meta.url), "utf8"),
+  );
+  for (const option of options)
+    for (const choice of option.choices) {
+      const product = products.find((p) => p.id === choice.solution);
+      assert.ok(product, `fiche inconnue : ${choice.solution}`);
+      assert.equal(product.category, option.id, choice.solution);
+      for (const related of choice.related)
+        assert.ok(ids.has(related), `fiche liée inconnue : ${related}`);
+    }
+});
+test("les partenaires cités par les fiches existent et sont complets", () => {
+  const partners = JSON.parse(
+    readFileSync(new URL("../src/partners.json", import.meta.url), "utf8"),
+  );
+  const ids = new Set(partners.map((partner) => partner.id));
+  assert.equal(ids.size, partners.length);
+  for (const partner of partners) {
+    assert.match(partner.url, /^https:\/\//, partner.id);
+    assert.ok(partner.name.length > 1, partner.id);
+    for (const lang of ["fr", "en"])
+      for (const field of ["mention", "description"])
+        assert.ok(
+          partner[lang][field].length > 3,
+          `${partner.id} ${lang} ${field}`,
+        );
+  }
+  for (const product of products) {
+    if (product.partners === undefined) continue;
+    assert.ok(Array.isArray(product.partners), product.id);
+    for (const id of product.partners)
+      assert.ok(ids.has(id), `partenaire inconnu ${id} sur ${product.id}`);
+  }
 });

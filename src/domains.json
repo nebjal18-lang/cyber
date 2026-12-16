@@ -1,0 +1,117 @@
+[
+  {
+    "id": "cyber",
+    "fr": {
+      "name": "Cybersécurité",
+      "text": "Comprendre les expositions, renforcer les protections et organiser vos priorités de réduction du risque.",
+      "items": [
+        "Vulnérabilités & audits",
+        "Cloud, identités & applications",
+        "Sécurité industrielle & supervision"
+      ],
+      "action": "Explorer la cybersécurité"
+    },
+    "en": {
+      "name": "Cybersecurity",
+      "text": "Understand exposures, strengthen controls and organize your risk reduction priorities.",
+      "items": [
+        "Vulnerabilities & assessments",
+        "Cloud, identity & applications",
+        "Industrial security & monitoring"
+      ],
+      "action": "Explore cybersecurity"
+    }
+  },
+  {
+    "id": "datacenter",
+    "fr": {
+      "name": "Data centers",
+      "text": "Concevoir les fondations qui soutiennent vos données, vos applications et la continuité de votre activité.",
+      "items": [
+        "Architecture & virtualisation",
+        "Stockage, sauvegarde & reprise",
+        "Énergie, refroidissement & supervision"
+      ],
+      "action": "Explorer les data centers"
+    },
+    "en": {
+      "name": "Data centers",
+      "text": "Design the foundations that support your data, applications and operational continuity.",
+      "items": [
+        "Architecture & virtualization",
+        "Storage, backup & recovery",
+        "Power, cooling & monitoring"
+      ],
+      "action": "Explore data centers"
+    }
+  },
+  {
+    "id": "telecom",
+    "fr": {
+      "name": "Télécommunications",
+      "text": "Relier les personnes, les sites et les services avec des réseaux pensés pour vos usages.",
+      "items": [
+        "LAN, Wi-Fi & fibre optique",
+        "Interconnexion & SD-WAN",
+        "Voix, Internet & liaisons radio"
+      ],
+      "action": "Explorer les télécommunications"
+    },
+    "en": {
+      "name": "Telecommunications",
+      "text": "Connect people, locations and services through networks built around your business.",
+      "items": [
+        "LAN, Wi-Fi & optical fiber",
+        "Site connectivity & SD-WAN",
+        "Voice, Internet & radio links"
+      ],
+      "action": "Explore telecommunications"
+    }
+  },
+  {
+    "id": "water",
+    "fr": {
+      "name": "Eau et assainissement",
+      "text": "Sécuriser l’accès à l’eau, réduire les pertes et valoriser chaque mètre cube, des villages aux réseaux urbains.",
+      "items": [
+        "Pompage solaire & potabilisation",
+        "Pertes d’eau & comptage intelligent",
+        "Assainissement & irrigation économe"
+      ],
+      "action": "Explorer les solutions eau"
+    },
+    "en": {
+      "name": "Water & sanitation",
+      "text": "Secure water access, reduce losses and make every cubic meter count, from villages to urban networks.",
+      "items": [
+        "Solar pumping & drinking water",
+        "Water losses & smart metering",
+        "Sanitation & efficient irrigation"
+      ],
+      "action": "Explore water solutions"
+    }
+  },
+  {
+    "id": "health",
+    "fr": {
+      "name": "Santé",
+      "text": "Équiper, connecter et maintenir les établissements de santé avec des solutions adaptées à leurs contraintes.",
+      "items": [
+        "Imagerie médicale & équipements",
+        "Maintenance biomédicale",
+        "Télé-radiologie, oxygène & énergie"
+      ],
+      "action": "Explorer les solutions santé"
+    },
+    "en": {
+      "name": "Healthcare",
+      "text": "Equip, connect and maintain healthcare facilities with solutions built around their constraints.",
+      "items": [
+        "Medical imaging & equipment",
+        "Biomedical maintenance",
+        "Teleradiology, oxygen & power"
+      ],
+      "action": "Explore healthcare solutions"
+    }
+  }
+]

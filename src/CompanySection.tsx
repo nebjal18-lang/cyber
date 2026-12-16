@@ -6,13 +6,11 @@ import {
   Globe,
   Phone,
   MapPin,
-  ShieldCheck,
-  Server,
-  Radio,
 } from "lucide-react";
 import { company } from "./config";
 import type { Language } from "./i18n";
 import { localLink } from "./routing";
+import { domainCountWord, getDomains } from "./domains";
 
 export function Brand({ language }: { language: Language }) {
   return (
@@ -47,7 +45,7 @@ export function CompanySection({
         intro:
           "ALYAD-DEVELOPPEMENT « AD » SUARL operates in Senegal and internationally. Its institutional presentation brings together trading and consulting with transport, logistics, technical assistance and support for industrial and extractive sectors.",
         connection:
-          "ALYAD-DEVELOPPEMENT develops a digital solutions offering spanning cybersecurity, data centers and telecommunications. Our approach brings requirements, architecture choices and project coordination together under one business contact.",
+          "ALYAD-DEVELOPPEMENT develops a digital solutions offering spanning cybersecurity, data centers, telecommunications, water and healthcare. Our approach brings requirements, architecture choices and project coordination together under one business contact.",
         activityTitle: "Our wider business activities",
         activities: [
           [
@@ -90,7 +88,7 @@ export function CompanySection({
         intro:
           "ALYAD-DEVELOPPEMENT « AD » SUARL exerce ses activités au Sénégal et à l’international. Sa présentation institutionnelle associe le négoce et le conseil au transport, à la logistique, à l’assistance technique et à l’accompagnement des secteurs industriels et extractifs.",
         connection:
-          "ALYAD-DEVELOPPEMENT développe une offre de solutions numériques en cybersécurité, data centers et télécommunications. Notre démarche relie les besoins, les choix d’architecture et la coordination du projet autour d’un interlocuteur commercial unique.",
+          "ALYAD-DEVELOPPEMENT développe une offre de solutions en cybersécurité, data centers, télécommunications, eau et santé. Notre démarche relie les besoins, les choix d’architecture et la coordination du projet autour d’un interlocuteur commercial unique.",
         activityTitle: "Nos autres domaines d’activité",
         activities: [
           [
@@ -302,78 +300,7 @@ export function CompanyLegal({ language }: { language: Language }) {
 
 export function MultiExpertise({ language }: { language: Language }) {
   const en = language === "en";
-  const fields = en
-    ? [
-        {
-          id: "cyber",
-          title: "Cybersecurity",
-          text: "Understand exposures, strengthen controls and organize your risk reduction priorities.",
-          items: [
-            "Vulnerabilities & assessments",
-            "Cloud, identity & applications",
-            "Industrial security & monitoring",
-          ],
-          action: "Explore cybersecurity",
-        },
-        {
-          id: "datacenter",
-          title: "Data centers",
-          text: "Design the foundations that support your data, applications and operational continuity.",
-          items: [
-            "Architecture & virtualization",
-            "Storage, backup & recovery",
-            "Power, cooling & monitoring",
-          ],
-          action: "Explore data centers",
-        },
-        {
-          id: "telecom",
-          title: "Telecommunications",
-          text: "Connect people, locations and services through networks built around your business.",
-          items: [
-            "LAN, Wi-Fi & optical fiber",
-            "Site connectivity & SD-WAN",
-            "Voice, Internet & radio links",
-          ],
-          action: "Explore telecommunications",
-        },
-      ]
-    : [
-        {
-          id: "cyber",
-          title: "Cybersécurité",
-          text: "Comprendre les expositions, renforcer les protections et organiser vos priorités de réduction du risque.",
-          items: [
-            "Vulnérabilités & audits",
-            "Cloud, identités & applications",
-            "Sécurité industrielle & supervision",
-          ],
-          action: "Explorer la cybersécurité",
-        },
-        {
-          id: "datacenter",
-          title: "Data centers",
-          text: "Concevoir les fondations qui soutiennent vos données, vos applications et la continuité de votre activité.",
-          items: [
-            "Architecture & virtualisation",
-            "Stockage, sauvegarde & reprise",
-            "Énergie, refroidissement & supervision",
-          ],
-          action: "Explorer les data centers",
-        },
-        {
-          id: "telecom",
-          title: "Télécommunications",
-          text: "Relier les personnes, les sites et les services avec des réseaux pensés pour vos usages.",
-          items: [
-            "LAN, Wi-Fi & fibre optique",
-            "Interconnexion & SD-WAN",
-            "Voix, Internet & liaisons radio",
-          ],
-          action: "Explorer les télécommunications",
-        },
-      ];
-  const icons = { cyber: ShieldCheck, datacenter: Server, telecom: Radio };
+  const fields = getDomains(language);
   return (
     <section id="expertises" className="section multi-expertise">
       <div className="section-heading">
@@ -383,8 +310,8 @@ export function MultiExpertise({ language }: { language: Language }) {
           </span>
           <h2>
             {en
-              ? "Three fields. One shared ambition."
-              : "Trois domaines. Une même ambition."}
+              ? `${domainCountWord(language)} fields. One shared ambition.`
+              : `${domainCountWord(language)} domaines. Une même ambition.`}
           </h2>
         </div>
         <p>
@@ -395,7 +322,7 @@ export function MultiExpertise({ language }: { language: Language }) {
       </div>
       <div className="expertise-grid">
         {fields.map((field, index) => {
-          const Icon = icons[field.id as keyof typeof icons];
+          const Icon = field.icon;
           return (
             <article
               key={field.id}
@@ -404,9 +331,9 @@ export function MultiExpertise({ language }: { language: Language }) {
             >
               <div className="expertise-image" aria-hidden="true">
                 <Icon size={24} />
-                <span>{field.title}</span>
+                <span>{field.name}</span>
               </div>
-              <h3>{field.title}</h3>
+              <h3>{field.name}</h3>
               <p>{field.text}</p>
               <ul>
                 {field.items.map((item) => (

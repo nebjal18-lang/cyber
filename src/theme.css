@@ -56,6 +56,16 @@ body {
   --domain-soft: #fcf3e8;
   --domain-border: #e6d3ba;
 }
+.domain-water {
+  --domain: #0b6e99;
+  --domain-soft: #e9f5fa;
+  --domain-border: #bcdcea;
+}
+.domain-health {
+  --domain: #a3324a;
+  --domain-soft: #fbedf0;
+  --domain-border: #ebc4cd;
+}
 header {
   height: 100px;
   padding: 0 6.2%;
@@ -426,6 +436,20 @@ nav a:focus-visible:after {
     url("/images/service-environments.webp");
   background-size: 200% auto;
   background-position: 0% 50%;
+}
+.domain-water .expertise-image {
+  background-image:
+    linear-gradient(0deg, #061f34dd, transparent 85%),
+    radial-gradient(circle at 78% 22%, #5fc3e8 0 14%, transparent 45%),
+    linear-gradient(135deg, #0b6e99, #063a52);
+  background-size: auto;
+}
+.domain-health .expertise-image {
+  background-image:
+    linear-gradient(0deg, #061f34dd, transparent 85%),
+    radial-gradient(circle at 78% 22%, #e88a9e 0 14%, transparent 45%),
+    linear-gradient(135deg, #a3324a, #4d1424);
+  background-size: auto;
 }
 .domain-telecom .expertise-image {
   background-image:
@@ -1987,4 +2011,106 @@ footer {
 .guide-intro-note p {
   margin: 0;
   max-width: 750px;
+}
+
+.partner-mentions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.partner-mentions a {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--domain-border, #c7d5e9);
+  border-radius: 999px;
+  color: var(--domain, #09263b);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.partner-mentions a:hover,
+.partner-mentions a:focus-visible {
+  background: var(--domain-soft, #f5f8fb);
+}
+.guide-summary .partner-mentions {
+  display: flex;
+  gap: 8px;
+  margin: -15px 0 30px;
+}
+.guide-summary .partner-mentions a {
+  color: #deedf6;
+  border-color: #5f8399;
+}
+.guide-summary .partner-mentions a:hover,
+.guide-summary .partner-mentions a:focus-visible {
+  background: #ffffff1a;
+}
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.partners-grid > li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid #c7d5e9;
+  border-top: 4px solid #087c65;
+  border-radius: 5px;
+  background: #ffffff;
+}
+.partners-grid h3 {
+  margin: 0;
+  color: #09263b;
+}
+.partners-grid p {
+  margin: 0;
+  color: #4d6676;
+  font-size: 13px;
+  line-height: 1.8;
+  flex: 1;
+}
+.partners-grid a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #087657;
+  font-weight: 600;
+  font-size: 13px;
+}
+@media (min-width: 1151px) {
+  .service-ribbon {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .service-ribbon > .domain-chip {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .service-ribbon > .domain-chip:first-child {
+    padding-left: 0;
+  }
+  .service-ribbon > .domain-chip:last-child {
+    padding-right: 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .service-ribbon {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .service-ribbon > .domain-chip:nth-child(3n + 1) {
+    padding-left: 0;
+  }
+  .service-ribbon > .domain-chip:nth-child(3n) {
+    border-right: 0;
+  }
+  .service-ribbon > .domain-chip:nth-child(n + 4) {
+    border-top: 1px solid #dce6ed;
+  }
 }
