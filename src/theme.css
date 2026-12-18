@@ -2646,3 +2646,262 @@ footer {
   margin: -24px -22px 20px;
   background: var(--domain-soft);
 }
+/* Page Solutions : bannières de domaine et cartes (SolutionsCatalog.tsx) */
+.domain-groups {
+  display: grid;
+  gap: 56px;
+}
+.domain-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  min-height: 220px;
+  padding: 32px 36px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 80% 20%, #ffffff33 0 10%, transparent 45%),
+    linear-gradient(135deg, var(--domain), #062638);
+  isolation: isolate;
+}
+.domain-banner > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.domain-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #061b28f2 0%, #061b28c4 55%, #061b2866 100%);
+}
+.domain-banner-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--domain-light, #a5e4d3);
+}
+.domain-banner h3 {
+  margin: 10px 0 8px;
+  max-width: 640px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+.domain-banner p {
+  margin: 0;
+  max-width: 600px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d6e4ed;
+}
+.domain-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: #ffffff1f;
+  border: 1px solid #ffffff59;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.domain-banner-link:hover {
+  background: #ffffff38;
+}
+.solutions-catalog .products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.solutions-catalog .product {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #dfe8ee;
+  border-radius: 6px;
+  overflow: hidden;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.solutions-catalog .product:nth-child(3n) {
+  border-right: 1px solid #dfe8ee;
+}
+.solutions-catalog .product:hover {
+  box-shadow: 0 12px 28px #0b304517;
+  transform: translateY(-2px);
+}
+.product-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+  color: #ffffffd9;
+  background:
+    radial-gradient(circle at 80% 20%, #ffffff33 0 10%, transparent 45%),
+    linear-gradient(135deg, var(--domain), #062638);
+  overflow: hidden;
+}
+.product-media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-media .product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 9px;
+  font-size: 11px;
+  color: #fff;
+  background: #061b28b3;
+  border: 0;
+  border-radius: 3px;
+}
+.product-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px 0;
+}
+.solutions-catalog .product-label {
+  font-size: 12px;
+  color: #4d6a7b;
+}
+.solutions-catalog .product h3 {
+  min-height: 0;
+  margin: 6px 0 10px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.solutions-catalog .product-body > p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3f5a6a;
+}
+.solutions-catalog .tags {
+  margin-bottom: 14px;
+}
+.solutions-catalog .tags span {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+.solutions-catalog .detail-link {
+  margin-top: auto;
+  padding-bottom: 14px;
+  font-size: 13px;
+}
+.solutions-catalog .product summary {
+  font-size: 12px;
+}
+.solutions-catalog .product details p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.solutions-catalog .product-link {
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .solutions-catalog .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .solutions-catalog .products {
+    grid-template-columns: 1fr;
+  }
+  .domain-banner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 24px 20px;
+  }
+  .domain-groups {
+    gap: 40px;
+  }
+  .domain-banner-link {
+    justify-self: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solutions-catalog .product {
+    transition: none;
+  }
+  .solutions-catalog .product:hover {
+    transform: none;
+  }
+}
+/* Vue d'ensemble : 5 bannières, fiches après le choix d'un domaine */
+.domain-groups {
+  gap: 20px;
+}
+.domain-groups .domain-banner {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "copy copy"
+    "items link";
+  align-items: end;
+  min-height: 260px;
+  margin-bottom: 0;
+}
+.domain-groups .domain-banner-copy {
+  grid-area: copy;
+  align-self: start;
+}
+.domain-banner-items {
+  grid-area: items;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.domain-banner-items li {
+  padding: 6px 11px;
+  font-size: 12px;
+  color: #fff;
+  background: #ffffff1f;
+  border: 1px solid #ffffff40;
+  border-radius: 3px;
+}
+.domain-groups .domain-banner-link {
+  grid-area: link;
+  background: #fff;
+  color: #0b2c3d;
+  border-color: #fff;
+}
+.domain-groups .domain-banner-link:hover {
+  background: #e8f1f5;
+}
+@media (max-width: 760px) {
+  .domain-groups .domain-banner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "copy" "items" "link";
+    gap: 18px;
+  }
+}

@@ -32,3 +32,7 @@ Site analysé : `https://www.alyad-development.com` (version en ligne après la 
 4. Envisager des adresses par domaine (`/solutions/eau`, `/solutions/sante`) plutôt que des paramètres : plus lisibles pour les moteurs et les visiteurs. Changement d’URL à planifier avec des redirections.
 5. Contenu éditorial : études de cas, articles (par exemple pompage solaire, maintenance biomédicale) et liens entrants depuis les partenaires.
 6. Poids : le JavaScript principal fait 444 ko (133 ko compressé). Un découpage par page réduirait le temps de chargement mobile.
+
+## Page Solutions : vue d’ensemble
+
+Sur `/solutions` sans domaine choisi, la page présente les 5 domaines en bannières ; les fiches s’affichent après le choix d’un domaine ou une recherche. Le texte des 32 fiches n’est donc plus dans le HTML de `/solutions`, mais il l’est dans les pages `/solutions?categorie=…` (pré-rendues) et la liste complète reste dans les données structurées `ItemList`.
