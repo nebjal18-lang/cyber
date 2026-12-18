@@ -41,7 +41,9 @@ test("catalogue, filtres, choix de solution et responsive", async ({
   await page
     .getByRole("button", { name: "Toutes les solutions", exact: true })
     .click();
-  await expect(page.locator(".product")).toHaveCount(catalog.length);
+  // Vue d’ensemble : une bannière par domaine, les fiches viennent après le choix.
+  await expect(page.locator(".domain-banner")).toHaveCount(domains.length);
+  await expect(page.locator(".product")).toHaveCount(0);
   await page.getByRole("button", { name: "Data centers", exact: true }).click();
   await expect(page.locator(".product")).toHaveCount(countIn("datacenter"));
   await expect(page).toHaveURL(/categorie=datacenter/);
@@ -380,7 +382,12 @@ test("logo chargé, animation de lecture et préférence de mouvement réduit", 
   expect(running).toBe(0);
   await expect(page.locator(".domain-tiles")).toHaveCount(0);
   await page.goto("/solutions");
-  await expect(page.locator(".product")).toHaveCount(catalog.length);
+  await expect(page.locator(".domain-banner")).toHaveCount(domains.length);
+  await page
+    .getByRole("button", { name: `Voir les ${countIn("water")} solutions Eau et assainissement` })
+    .click();
+  await expect(page.locator(".product")).toHaveCount(countIn("water"));
+  await expect(page).toHaveURL(/categorie=water/);
 });
 
 test("diaporama des secteurs sur l’accueil", async ({ page }) => {
@@ -430,7 +437,7 @@ test("recherche dans les solutions", async ({ page }) => {
   await search.fill("zzzz");
   await expect(page.locator(".product")).toHaveCount(0);
   await page.getByRole("button", { name: "Voir toutes les solutions" }).click();
-  await expect(page.locator(".product")).toHaveCount(catalog.length);
+  await expect(page.locator(".domain-banner")).toHaveCount(domains.length);
   await expect(search).toHaveValue("");
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
@@ -623,7 +630,7 @@ test("pages dédiées accessibles directement, après actualisation et dans les 
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const lang of ["fr", "en"]) {
     for (const [path, selector] of [
-      ["/solutions", ".product"],
+      ["/solutions", ".domain-banner"],
       ["/ressources", ".glossary dt"],
       ["/societe", ".company-team article"],
     ]) {

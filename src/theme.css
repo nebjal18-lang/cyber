@@ -2855,3 +2855,53 @@ footer {
     transform: none;
   }
 }
+/* Vue d'ensemble : 5 bannières, fiches après le choix d'un domaine */
+.domain-groups {
+  gap: 20px;
+}
+.domain-groups .domain-banner {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "copy copy"
+    "items link";
+  align-items: end;
+  min-height: 260px;
+  margin-bottom: 0;
+}
+.domain-groups .domain-banner-copy {
+  grid-area: copy;
+  align-self: start;
+}
+.domain-banner-items {
+  grid-area: items;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.domain-banner-items li {
+  padding: 6px 11px;
+  font-size: 12px;
+  color: #fff;
+  background: #ffffff1f;
+  border: 1px solid #ffffff40;
+  border-radius: 3px;
+}
+.domain-groups .domain-banner-link {
+  grid-area: link;
+  background: #fff;
+  color: #0b2c3d;
+  border-color: #fff;
+}
+.domain-groups .domain-banner-link:hover {
+  background: #e8f1f5;
+}
+@media (max-width: 760px) {
+  .domain-groups .domain-banner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "copy" "items" "link";
+    gap: 18px;
+  }
+}

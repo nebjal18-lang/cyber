@@ -179,5 +179,6 @@
   "Voir toutes les solutions": "See all solutions",
   "Vous ne savez pas par où commencer ?": "Not sure where to start?",
   "Répondez à quelques questions : nous vous orientons vers les solutions utiles et préparons votre demande.": "Answer a few questions: we point you to the relevant solutions and prepare your request.",
-  "Lancer l’orientation": "Start the guided questions"
+  "Lancer l’orientation": "Start the guided questions",
+  "Voir les {count} solutions": "See the {count} solutions"
 }

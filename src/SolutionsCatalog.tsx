@@ -251,17 +251,24 @@ export function SolutionsCatalog({
                       <h3 id={`group-${domain.id}`}>{domain.headline}</h3>
                       <p>{domain.text}</p>
                     </div>
+                    <ul className="domain-banner-items">
+                      {domain.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                     <button
                       type="button"
                       className="domain-banner-link"
                       onClick={() => onFilter(domain.id)}
                     >
-                      {countText(list.length)}
+                      {t("Voir les {count} solutions").replace(
+                        "{count}",
+                        String(list.length),
+                      )}
                       <ArrowRight size={16} aria-hidden="true" />
                       <span className="sr-only"> {domain.name}</span>
                     </button>
                   </div>
-                  <div className="products">{list.map(card)}</div>
                 </section>
               );
             })}
