@@ -61,6 +61,61 @@ export function SolutionsCatalog({
       : t("{count} solution")
     ).replace("{count}", String(count));
 
+  const card = (p: Product) => {
+    const Icon = solutionIcon(p.id);
+    return (
+      <article className={`product domain-${p.category}`} key={p.id}>
+        <div className="product-media">
+          {p.image ? (
+            <img
+              src={p.image}
+              alt=""
+              width="720"
+              height="405"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <Icon size={44} strokeWidth={1.4} aria-hidden="true" />
+          )}
+          <span className="product-badge">
+            {domains.find((d) => d.id === p.category)?.name}
+          </span>
+        </div>
+        <div className="product-body">
+          <span className="product-label">{p.label}</span>
+          <h3>{p.name}</h3>
+          <p>{p.text}</p>
+          <div className="tags">
+            {p.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+          <PartnerMentions ids={p.partners} language={language} />
+          <a className="detail-link" href="#guide" onClick={() => onGuide(p.id)}>
+            {t("Découvrir en détail")}
+            <ArrowRight size={15} />
+          </a>
+          <details>
+            <summary>
+              {t("Est-ce adapté à mon entreprise ?")}
+              <Plus size={15} />
+            </summary>
+            <p>{p.best}</p>
+          </details>
+          <a
+            className="product-link"
+            href="#contact"
+            onClick={() => onRequest(p.id)}
+          >
+            {t("Étudier cette solution")}
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </article>
+    );
+  };
+  const grouped = filter === ALL && !terms.length;
   return (
     <section id="solutions" className="section solutions solutions-catalog">
       <div className="section-heading">
@@ -167,69 +222,53 @@ export function SolutionsCatalog({
         </p>
       </div>
       {visible.length ? (
-        <div className="products">
-          {visible.map((p) => {
-            const Icon = solutionIcon(p.id);
-            return (
-              <article
-                className={`product domain-${p.category}${p.image ? " has-image" : ""}`}
-                key={p.id}
-              >
-                {p.image && (
-                  <img
-                    className="product-image"
-                    src={p.image}
-                    alt=""
-                    width="720"
-                    height="405"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                <div className="product-top">
-                  <span className="product-icon">
-                    <Icon size={25} />
-                  </span>
-                  <span className="product-badge">
-                    {domains.find((d) => d.id === p.category)?.name}
-                  </span>
-                </div>
-                <span className="product-label">{p.label}</span>
-                <h3>{p.name}</h3>
-                <p>{p.text}</p>
-                <div className="tags">
-                  {p.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-                <PartnerMentions ids={p.partners} language={language} />
-                <a
-                  className="detail-link"
-                  href="#guide"
-                  onClick={() => onGuide(p.id)}
+        grouped ? (
+          <div className="domain-groups">
+            {domains.map((domain) => {
+              const list = visible.filter((p) => p.category === domain.id);
+              if (!list.length) return null;
+              const Icon = domain.icon;
+              return (
+                <section
+                  key={domain.id}
+                  className={`domain-group domain-${domain.id}`}
+                  aria-labelledby={`group-${domain.id}`}
                 >
-                  {t("Découvrir en détail")}
-                  <ArrowRight size={15} />
-                </a>
-                <details>
-                  <summary>
-                    {t("Est-ce adapté à mon entreprise ?")}
-                    <Plus size={15} />
-                  </summary>
-                  <p>{p.best}</p>
-                </details>
-                <a
-                  className="product-link"
-                  href="#contact"
-                  onClick={() => onRequest(p.id)}
-                >
-                  {t("Étudier cette solution")}
-                  <ArrowUpRight size={18} />
-                </a>
-              </article>
-            );
-          })}
-        </div>
+                  <div className="domain-banner">
+                    {domain.image && (
+                      <img
+                        src={domain.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    <div className="domain-banner-copy">
+                      <span className="domain-banner-name">
+                        <Icon size={18} aria-hidden="true" />
+                        {domain.name}
+                      </span>
+                      <h3 id={`group-${domain.id}`}>{domain.headline}</h3>
+                      <p>{domain.text}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="domain-banner-link"
+                      onClick={() => onFilter(domain.id)}
+                    >
+                      {countText(list.length)}
+                      <ArrowRight size={16} aria-hidden="true" />
+                      <span className="sr-only"> {domain.name}</span>
+                    </button>
+                  </div>
+                  <div className="products">{list.map(card)}</div>
+                </section>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="products">{visible.map(card)}</div>
+        )
       ) : (
         <div className="catalogue-empty">
           <p>{t("Aucune solution ne correspond à cette recherche.")}</p>
